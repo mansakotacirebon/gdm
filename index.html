@@ -2736,11 +2736,30 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       "https://script.google.com/macros/s/AKfycbymBV_nc_UEw0NYWQSRYerMSLXtxuPdHRa12z7N6-ctAMUirr7fD9qWhY4GUre8x5Mf/exec?bridge=1";
     let appsScriptFrame = null;
     let appsScriptFramePromise = null;
+    let appsScriptBridgeWindow = null;
+    let appsScriptBridgeOrigin = null;
+    let appsScriptBridgeNonce = null;
+    let appsScriptBridgeReadyPromise = null;
+    let appsScriptBridgeReadyResolve = null;
+    let appsScriptBridgeReadyTimeout = null;
     let appsScriptRequestId = 0;
     const appsScriptRequests = new Map();
 
+    function createAppsScriptBridgeNonce() {
+      const bytes = new Uint8Array(16);
+      window.crypto.getRandomValues(bytes);
+      return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+    }
+
     function getAppsScriptFrame() {
       if (!appsScriptFramePromise) {
+        appsScriptBridgeNonce = createAppsScriptBridgeNonce();
+        appsScriptBridgeReadyPromise = new Promise((resolve, reject) => {
+          appsScriptBridgeReadyResolve = resolve;
+          appsScriptBridgeReadyTimeout = setTimeout(() => {
+            reject(new Error("Tidak ada respons dari Apps Script bridge."));
+          }, 30000);
+        });
         appsScriptFramePromise = new Promise((resolve, reject) => {
           const frame = document.createElement("iframe");
           let settled = false;
@@ -2753,6 +2772,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             clearTimeout(timeout);
             appsScriptFrame = null;
             appsScriptFramePromise = null;
+            if (appsScriptBridgeReadyTimeout) {
+              clearTimeout(appsScriptBridgeReadyTimeout);
+              appsScriptBridgeReadyTimeout = null;
+            }
             frame.remove();
             reject(error);
           };
@@ -2776,7 +2799,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             () => fail(new Error("Tidak dapat membuka Apps Script bridge.")),
             { once: true },
           );
-          frame.src = APPS_SCRIPT_BRIDGE_URL;
+          frame.src =
+            APPS_SCRIPT_BRIDGE_URL +
+            "&nonce=" +
+            encodeURIComponent(appsScriptBridgeNonce);
           appsScriptFrame = frame;
           document.body.appendChild(frame);
         });
@@ -2785,9 +2811,29 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       return appsScriptFramePromise;
     }
 
+    function getAppsScriptBridgeWindow() {
+      return getAppsScriptFrame()
+        .then(() => appsScriptBridgeReadyPromise)
+        .catch((error) => {
+          if (appsScriptFrame) appsScriptFrame.remove();
+          appsScriptFrame = null;
+          appsScriptFramePromise = null;
+          appsScriptBridgeWindow = null;
+          appsScriptBridgeOrigin = null;
+          appsScriptBridgeNonce = null;
+          appsScriptBridgeReadyPromise = null;
+          appsScriptBridgeReadyResolve = null;
+          if (appsScriptBridgeReadyTimeout) {
+            clearTimeout(appsScriptBridgeReadyTimeout);
+            appsScriptBridgeReadyTimeout = null;
+          }
+          throw error;
+        });
+    }
+
     function callAppsScript(method, args) {
-      return getAppsScriptFrame().then(
-        (frame) =>
+      return getAppsScriptBridgeWindow().then(
+        (bridgeWindow) =>
           new Promise((resolve, reject) => {
             const id = String(++appsScriptRequestId);
             const timeout = setTimeout(() => {
@@ -2796,9 +2842,15 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             }, 30000);
 
             appsScriptRequests.set(id, { resolve, reject, timeout });
-            frame.contentWindow.postMessage(
-              { type: "gdm-rpc-request", id, method, args },
-              "*",
+            bridgeWindow.postMessage(
+              {
+                type: "gdm-rpc-request",
+                id,
+                method,
+                args,
+                nonce: appsScriptBridgeNonce,
+              },
+              appsScriptBridgeOrigin,
             );
           }),
       );
@@ -2807,16 +2859,39 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     window.addEventListener("message", function (event) {
       if (
         !appsScriptFrame ||
-        event.source !== appsScriptFrame.contentWindow ||
-        !(
-          event.origin === "https://script.google.com" ||
-          event.origin.endsWith(".googleusercontent.com")
-        )
+        !event.origin.endsWith(".googleusercontent.com")
       ) {
         return;
       }
 
       const response = event.data;
+      if (
+        response &&
+        response.type === "gdm-rpc-ready" &&
+        response.nonce === appsScriptBridgeNonce
+      ) {
+        if (typeof event.source?.postMessage !== "function") return;
+        appsScriptBridgeWindow = event.source;
+        appsScriptBridgeOrigin = event.origin;
+        if (appsScriptBridgeReadyTimeout) {
+          clearTimeout(appsScriptBridgeReadyTimeout);
+          appsScriptBridgeReadyTimeout = null;
+        }
+        if (appsScriptBridgeReadyResolve) {
+          appsScriptBridgeReadyResolve(appsScriptBridgeWindow);
+          appsScriptBridgeReadyResolve = null;
+        }
+        return;
+      }
+
+      if (
+        event.source !== appsScriptBridgeWindow ||
+        !response ||
+        response.nonce !== appsScriptBridgeNonce
+      ) {
+        return;
+      }
+
       if (!response || response.type !== "gdm-rpc-response") return;
       const pending = appsScriptRequests.get(response.id);
       if (!pending) return;
