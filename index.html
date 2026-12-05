@@ -2325,69 +2325,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       <div class="p-4 overflow-y-auto pb-20">
         <!-- TAB 1: REKAPITULASI ANALISIS PELANGGARAN -->
         <div id="tab-statistik" role="tabpanel" aria-labelledby="btn-tab-statistik" tabindex="0" class="space-y-4">
-          <!-- Container KPI Insight -->
-          <div class="mb-8">
-            <h2 id="status-heading" class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">
-              Analisis Keterlambatan Terkini
-            </h2>
-
-            <div id="kpi-card-grid" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
-              <!-- KPI 1 -->
-              <div role="button" tabindex="0" aria-haspopup="dialog" aria-controls="modal-kpi" data-kpi-card="siswaHariIni"
-                class="cursor-pointer hover:shadow-lg transition bg-red-50 border-l-4 border-red-500 rounded-lg shadow p-4 flex flex-col justify-between">
-                <h3 class="text-sm font-semibold text-red-700 uppercase tracking-wider">
-                  Siswa Terlambat (Hari Ini)
-                </h3>
-                <div class="mt-2 flex items-baseline">
-                  <span class="text-3xl font-extrabold text-red-600" id="kpi-siswa-hari-ini">0</span>
-                  <span class="ml-2 text-sm text-red-500 font-medium">siswa</span>
-                </div>
-                <p class="text-xs text-gray-500 mt-2">
-                  Klik untuk melihat nama siswa
-                </p>
-              </div>
-
-              <!-- KPI 2 -->
-              <div role="button" tabindex="0" aria-haspopup="dialog" aria-controls="modal-kpi" data-kpi-card="kelasHariIni"
-                class="cursor-pointer hover:shadow-lg transition bg-orange-50 border-l-4 border-orange-500 rounded-lg shadow p-4 flex flex-col justify-between">
-                <h3 class="text-sm font-semibold text-orange-700 uppercase tracking-wider">
-                  Kelas Terlambat (Hari Ini)
-                </h3>
-                <div class="mt-2 flex items-baseline">
-                  <span class="text-3xl font-extrabold text-orange-600" id="kpi-kelas-hari-ini">0</span>
-                  <span class="ml-2 text-sm text-orange-500 font-medium">kelas</span>
-                </div>
-                <p class="text-xs text-gray-500 mt-2">
-                  Klik untuk melihat rincian kelas
-                </p>
-              </div>
-
-              <!-- KPI 3 -->
-              <div role="button" tabindex="0" aria-haspopup="dialog" aria-controls="modal-kpi" data-kpi-card="kelasRentanSiswa"
-                class="cursor-pointer hover:shadow-lg transition bg-blue-50 border-l-4 border-blue-500 rounded-lg shadow p-4 flex flex-col justify-between">
-                <h3 class="text-sm font-semibold text-blue-700 uppercase tracking-wider">
-                  Siswa Terlambat Terbanyak
-                </h3>
-                <div class="mt-2">
-                  <span class="text-xl font-bold text-blue-800" id="kpi-kelas-rentan-siswa">-</span>
-                </div>
-                <p class="text-xs text-gray-500 mt-2">Tren Pekan Ini</p>
-              </div>
-
-              <!-- KPI 4 -->
-              <div role="button" tabindex="0" aria-haspopup="dialog" aria-controls="modal-kpi" data-kpi-card="kelasRentanPoin"
-                class="cursor-pointer hover:shadow-lg transition bg-purple-50 border-l-4 border-purple-500 rounded-lg shadow p-4 flex flex-col justify-between">
-                <h3 class="text-sm font-semibold text-purple-700 uppercase tracking-wider">
-                  Poin Terlambat Tertinggi
-                </h3>
-                <div class="mt-2">
-                  <span class="text-xl font-bold text-purple-800" id="kpi-kelas-rentan-poin">-</span>
-                </div>
-                <p class="text-xs text-gray-500 mt-2">Tren Pekan Ini</p>
-              </div>
-            </div>
-          </div>
-
           <!-- Ringkasan KPI -->
           <div class="grid grid-cols-2 gap-3">
             <!-- Siswa Melanggar -->
@@ -2714,265 +2651,226 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       </div>
     </main>
   </div>
-  <!-- ============================================== -->
-  <!-- MODAL PEMBUKTIAN DATA KPI (Letakkan sebelum </body>) -->
-  <!-- ============================================== -->
-  <div id="modal-kpi" role="dialog" aria-modal="true" aria-labelledby="modal-kpi-title" aria-hidden="true"
-    class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
-    <div
-      class="bg-white rounded-lg shadow-2xl w-11/12 md:w-3/4 lg:w-1/2 max-h-[85vh] flex flex-col transform transition-all">
-      <!-- Modal Header -->
-      <div class="px-6 py-4 border-b border-gray-200 flex justify-between items-center bg-gray-50 rounded-t-lg">
-        <h3 class="text-lg font-bold text-gray-800" id="modal-kpi-title">
-          Rincian Data
-        </h3>
-        <button type="button" data-dialog-dismiss aria-label="Tutup rincian KPI" onclick="tutupModalKPI()" class="text-gray-400 hover:text-red-500">
-          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
-          </svg>
-        </button>
-      </div>
-
-      <!-- Modal Body (Table) -->
-      <div class="p-6 overflow-y-auto">
-        <table aria-labelledby="modal-kpi-title" class="min-w-full divide-y divide-gray-200 border rounded">
-          <thead class="bg-gray-100" id="modal-kpi-thead">
-            <!-- Kolom tabel akan di-generate via JS -->
-          </thead>
-          <tbody class="bg-white divide-y divide-gray-200" id="modal-kpi-tbody">
-            <!-- Baris data akan di-generate via JS -->
-          </tbody>
-        </table>
-      </div>
-
-      <!-- Modal Footer -->
-      <div class="px-6 py-4 border-t border-gray-200 text-right bg-gray-50 rounded-b-lg">
-        <button type="button" data-dialog-dismiss onclick="tutupModalKPI()" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition">
-          Tutup
-        </button>
-      </div>
-    </div>
-  </div>
   <script>
-    const APPS_SCRIPT_BRIDGE_URL =
-      "https://script.google.com/macros/s/AKfycbymBV_nc_UEw0NYWQSRYerMSLXtxuPdHRa12z7N6-ctAMUirr7fD9qWhY4GUre8x5Mf/exec?bridge=1";
-    let appsScriptFrame = null;
-    let appsScriptFramePromise = null;
-    let appsScriptBridgeWindow = null;
-    let appsScriptBridgeOrigin = null;
-    let appsScriptBridgeNonce = null;
-    let appsScriptBridgeReadyPromise = null;
-    let appsScriptBridgeReadyResolve = null;
-    let appsScriptBridgeReadyTimeout = null;
-    let appsScriptRequestId = 0;
-    const appsScriptRequests = new Map();
+    // Transport adapter; UI code depends only on the GDM_API promise interface.
+    if (!window.GDM_API) {
+      window.GDM_API = (() => {
+        const DEFAULT_APPS_SCRIPT_BRIDGE_URL =
+          "https://script.google.com/macros/s/AKfycbymBV_nc_UEw0NYWQSRYerMSLXtxuPdHRa12z7N6-ctAMUirr7fD9qWhY4GUre8x5Mf/exec?bridge=1";
+        const urlParam = new URLSearchParams(window.location.search).get(
+          "gdm_bridge_url",
+        );
+        const savedUrl = window.localStorage.getItem("gdm_bridge_url");
+        if (urlParam) {
+          window.localStorage.setItem("gdm_bridge_url", urlParam);
+        }
+        const APPS_SCRIPT_BRIDGE_URL =
+          urlParam || savedUrl || DEFAULT_APPS_SCRIPT_BRIDGE_URL;
+        const API_METHODS = [
+          "checkAuth",
+          "checkAdminAuth",
+          "approveTeacherAccount",
+          "getMasterDataAdmin",
+          "getMasterDataSiswa",
+          "getRekapAnalisisAdmin",
+          "getRiwayatPoin",
+          "hapusMasterData",
+          "loginAdminAuth",
+          "loginUser",
+          "registerUser",
+          "simpanCatatan",
+          "tambahMasterData",
+        ];
+        let appsScriptFrame = null;
+        let appsScriptFramePromise = null;
+        let appsScriptBridgeWindow = null;
+        let appsScriptBridgeOrigin = null;
+        let appsScriptBridgeNonce = null;
+        let appsScriptBridgeReadyPromise = null;
+        let appsScriptBridgeReadyResolve = null;
+        let appsScriptBridgeReadyTimeout = null;
+        let appsScriptRequestId = 0;
+        const appsScriptRequests = new Map();
 
-    function createAppsScriptBridgeNonce() {
-      const bytes = new Uint8Array(16);
-      window.crypto.getRandomValues(bytes);
-      return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
-    }
+        function createAppsScriptBridgeNonce() {
+          const bytes = new Uint8Array(16);
+          window.crypto.getRandomValues(bytes);
+          return Array.from(bytes, (byte) => byte.toString(16).padStart(2, "0")).join("");
+        }
 
-    function getAppsScriptFrame() {
-      if (!appsScriptFramePromise) {
-        appsScriptBridgeNonce = createAppsScriptBridgeNonce();
-        appsScriptBridgeReadyPromise = new Promise((resolve, reject) => {
-          appsScriptBridgeReadyResolve = resolve;
-          appsScriptBridgeReadyTimeout = setTimeout(() => {
-            reject(new Error("Tidak ada respons dari Apps Script bridge."));
-          }, 30000);
-        });
-        appsScriptFramePromise = new Promise((resolve, reject) => {
-          const frame = document.createElement("iframe");
-          let settled = false;
-          const timeout = setTimeout(() => {
-            fail(new Error("Waktu koneksi ke Apps Script habis."));
-          }, 20000);
-          const fail = (error) => {
-            if (settled) return;
-            settled = true;
-            clearTimeout(timeout);
-            appsScriptFrame = null;
-            appsScriptFramePromise = null;
+        function getAppsScriptFrame() {
+          if (!appsScriptFramePromise) {
+            appsScriptBridgeNonce = createAppsScriptBridgeNonce();
+            appsScriptBridgeReadyPromise = new Promise((resolve, reject) => {
+              appsScriptBridgeReadyResolve = resolve;
+              appsScriptBridgeReadyTimeout = setTimeout(() => {
+                reject(new Error("Tidak ada respons dari Apps Script bridge."));
+              }, 30000);
+            });
+            appsScriptFramePromise = new Promise((resolve, reject) => {
+              const frame = document.createElement("iframe");
+              let settled = false;
+              const timeout = setTimeout(() => {
+                fail(new Error("Waktu koneksi ke Apps Script habis."));
+              }, 20000);
+              const fail = (error) => {
+                if (settled) return;
+                settled = true;
+                clearTimeout(timeout);
+                appsScriptFrame = null;
+                appsScriptFramePromise = null;
+                if (appsScriptBridgeReadyTimeout) {
+                  clearTimeout(appsScriptBridgeReadyTimeout);
+                  appsScriptBridgeReadyTimeout = null;
+                }
+                frame.remove();
+                reject(error);
+              };
+
+              frame.title = "Apps Script bridge";
+              frame.setAttribute("aria-hidden", "true");
+              frame.style.cssText =
+                "position:absolute;width:0;height:0;border:0;visibility:hidden";
+              frame.addEventListener(
+                "load",
+                () => {
+                  if (settled) return;
+                  settled = true;
+                  clearTimeout(timeout);
+                  resolve(frame);
+                },
+                { once: true },
+              );
+              frame.addEventListener(
+                "error",
+                () => fail(new Error("Tidak dapat membuka Apps Script bridge.")),
+                { once: true },
+              );
+              frame.src =
+                APPS_SCRIPT_BRIDGE_URL +
+                "&nonce=" +
+                encodeURIComponent(appsScriptBridgeNonce);
+              appsScriptFrame = frame;
+              document.body.appendChild(frame);
+            });
+          }
+
+          return appsScriptFramePromise;
+        }
+
+        function getAppsScriptBridgeWindow() {
+          return getAppsScriptFrame()
+            .then(() => appsScriptBridgeReadyPromise)
+            .catch((error) => {
+              if (appsScriptFrame) appsScriptFrame.remove();
+              appsScriptFrame = null;
+              appsScriptFramePromise = null;
+              appsScriptBridgeWindow = null;
+              appsScriptBridgeOrigin = null;
+              appsScriptBridgeNonce = null;
+              appsScriptBridgeReadyPromise = null;
+              appsScriptBridgeReadyResolve = null;
+              if (appsScriptBridgeReadyTimeout) {
+                clearTimeout(appsScriptBridgeReadyTimeout);
+                appsScriptBridgeReadyTimeout = null;
+              }
+              throw error;
+            });
+        }
+
+        function callAppsScript(method, args) {
+          return getAppsScriptBridgeWindow().then(
+            (bridgeWindow) =>
+              new Promise((resolve, reject) => {
+                const id = String(++appsScriptRequestId);
+                const timeout = setTimeout(() => {
+                  appsScriptRequests.delete(id);
+                  reject(new Error("Permintaan Apps Script melewati batas waktu."));
+                }, 30000);
+
+                appsScriptRequests.set(id, { resolve, reject, timeout });
+                bridgeWindow.postMessage(
+                  {
+                    type: "gdm-rpc-request",
+                    id,
+                    method,
+                    args,
+                    nonce: appsScriptBridgeNonce,
+                  },
+                  appsScriptBridgeOrigin,
+                );
+              }),
+          );
+        }
+
+        window.addEventListener("message", function (event) {
+          if (
+            !appsScriptFrame ||
+            !event.origin.endsWith(".googleusercontent.com")
+          ) {
+            return;
+          }
+
+          const response = event.data;
+          if (
+            response &&
+            response.type === "gdm-rpc-ready" &&
+            response.nonce === appsScriptBridgeNonce
+          ) {
+            if (typeof event.source?.postMessage !== "function") return;
+            appsScriptBridgeWindow = event.source;
+            appsScriptBridgeOrigin = event.origin;
             if (appsScriptBridgeReadyTimeout) {
               clearTimeout(appsScriptBridgeReadyTimeout);
               appsScriptBridgeReadyTimeout = null;
             }
-            frame.remove();
-            reject(error);
-          };
+            if (appsScriptBridgeReadyResolve) {
+              appsScriptBridgeReadyResolve(appsScriptBridgeWindow);
+              appsScriptBridgeReadyResolve = null;
+            }
+            return;
+          }
 
-          frame.title = "Apps Script bridge";
-          frame.setAttribute("aria-hidden", "true");
-          frame.style.cssText =
-            "position:absolute;width:0;height:0;border:0;visibility:hidden";
-          frame.addEventListener(
-            "load",
-            () => {
-              if (settled) return;
-              settled = true;
-              clearTimeout(timeout);
-              resolve(frame);
-            },
-            { once: true },
-          );
-          frame.addEventListener(
-            "error",
-            () => fail(new Error("Tidak dapat membuka Apps Script bridge.")),
-            { once: true },
-          );
-          frame.src =
-            APPS_SCRIPT_BRIDGE_URL +
-            "&nonce=" +
-            encodeURIComponent(appsScriptBridgeNonce);
-          appsScriptFrame = frame;
-          document.body.appendChild(frame);
+          if (
+            event.source !== appsScriptBridgeWindow ||
+            !response ||
+            response.nonce !== appsScriptBridgeNonce
+          ) {
+            return;
+          }
+
+          if (!response || response.type !== "gdm-rpc-response") return;
+          const pending = appsScriptRequests.get(response.id);
+          if (!pending) return;
+
+          clearTimeout(pending.timeout);
+          appsScriptRequests.delete(response.id);
+          if (response.success) {
+            pending.resolve(response.result);
+          } else {
+            pending.reject(new Error(response.error || "Permintaan Apps Script gagal."));
+          }
         });
-      }
 
-      return appsScriptFramePromise;
-    }
-
-    function getAppsScriptBridgeWindow() {
-      return getAppsScriptFrame()
-        .then(() => appsScriptBridgeReadyPromise)
-        .catch((error) => {
-          if (appsScriptFrame) appsScriptFrame.remove();
-          appsScriptFrame = null;
-          appsScriptFramePromise = null;
-          appsScriptBridgeWindow = null;
-          appsScriptBridgeOrigin = null;
-          appsScriptBridgeNonce = null;
-          appsScriptBridgeReadyPromise = null;
-          appsScriptBridgeReadyResolve = null;
-          if (appsScriptBridgeReadyTimeout) {
-            clearTimeout(appsScriptBridgeReadyTimeout);
-            appsScriptBridgeReadyTimeout = null;
-          }
-          throw error;
+        const api = Object.create(null);
+        API_METHODS.forEach((method) => {
+          api[method] = (...args) => callAppsScript(method, args);
         });
+        api.methods = Object.freeze(API_METHODS.slice());
+        return Object.freeze(api);
+      })();
     }
-
-    function callAppsScript(method, args) {
-      return getAppsScriptBridgeWindow().then(
-        (bridgeWindow) =>
-          new Promise((resolve, reject) => {
-            const id = String(++appsScriptRequestId);
-            const timeout = setTimeout(() => {
-              appsScriptRequests.delete(id);
-              reject(new Error("Permintaan Apps Script melewati batas waktu."));
-            }, 30000);
-
-            appsScriptRequests.set(id, { resolve, reject, timeout });
-            bridgeWindow.postMessage(
-              {
-                type: "gdm-rpc-request",
-                id,
-                method,
-                args,
-                nonce: appsScriptBridgeNonce,
-              },
-              appsScriptBridgeOrigin,
-            );
-          }),
-      );
+  </script>
+  <script>
+    // Application layer: UI state, rendering, and feature workflows.
+    const gdmApi = window.GDM_API;
+    if (
+      !gdmApi ||
+      !Array.isArray(gdmApi.methods) ||
+      gdmApi.methods.some((method) => typeof gdmApi[method] !== "function")
+    ) {
+      throw new Error("GDM_API belum menyediakan kontrak backend yang valid.");
     }
-
-    window.addEventListener("message", function (event) {
-      if (
-        !appsScriptFrame ||
-        !event.origin.endsWith(".googleusercontent.com")
-      ) {
-        return;
-      }
-
-      const response = event.data;
-      if (
-        response &&
-        response.type === "gdm-rpc-ready" &&
-        response.nonce === appsScriptBridgeNonce
-      ) {
-        if (typeof event.source?.postMessage !== "function") return;
-        appsScriptBridgeWindow = event.source;
-        appsScriptBridgeOrigin = event.origin;
-        if (appsScriptBridgeReadyTimeout) {
-          clearTimeout(appsScriptBridgeReadyTimeout);
-          appsScriptBridgeReadyTimeout = null;
-        }
-        if (appsScriptBridgeReadyResolve) {
-          appsScriptBridgeReadyResolve(appsScriptBridgeWindow);
-          appsScriptBridgeReadyResolve = null;
-        }
-        return;
-      }
-
-      if (
-        event.source !== appsScriptBridgeWindow ||
-        !response ||
-        response.nonce !== appsScriptBridgeNonce
-      ) {
-        return;
-      }
-
-      if (!response || response.type !== "gdm-rpc-response") return;
-      const pending = appsScriptRequests.get(response.id);
-      if (!pending) return;
-
-      clearTimeout(pending.timeout);
-      appsScriptRequests.delete(response.id);
-      if (response.success) {
-        pending.resolve(response.result);
-      } else {
-        pending.reject(new Error(response.error || "Permintaan Apps Script gagal."));
-      }
-    });
-
-    const appsScriptRunHandlers = { success: null, failure: null };
-    let appsScriptRun;
-    appsScriptRun = new Proxy(
-      {},
-      {
-        get: function (_target, property) {
-          if (property === "withSuccessHandler") {
-            return function (handler) {
-              appsScriptRunHandlers.success = handler;
-              return appsScriptRun;
-            };
-          }
-          if (property === "withFailureHandler") {
-            return function (handler) {
-              appsScriptRunHandlers.failure = handler;
-              return appsScriptRun;
-            };
-          }
-          if (typeof property !== "string") return undefined;
-
-          return function (...args) {
-            const successHandler = appsScriptRunHandlers.success;
-            const failureHandler = appsScriptRunHandlers.failure;
-            appsScriptRunHandlers.success = null;
-            appsScriptRunHandlers.failure = null;
-            callAppsScript(property, args).then(
-              (result) => {
-                if (typeof successHandler === "function") successHandler(result);
-              },
-              (error) => {
-                if (typeof failureHandler === "function") {
-                  failureHandler(error);
-                } else {
-                  console.error("Apps Script request failed:", error);
-                }
-              },
-            );
-          };
-        },
-      },
-    );
-    window.google = window.google || {};
-    window.google.script = window.google.script || {};
-    window.google.script.run = appsScriptRun;
-
-    /** Index.html */
     const TOKEN_KEY = "gdm_jwt_token";
     let globalDataMaster = {};
     let activeDialog = null;
@@ -2985,8 +2883,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       const token = localStorage.getItem(TOKEN_KEY);
       if (token) {
         showLoading();
-        google.script.run
-          .withSuccessHandler(function (res) {
+        gdmApi.checkAuth(token)
+          .then(function (res) {
             if (res && res.success) {
               document.getElementById("user-display-name").textContent =
                 res.user.nama;
@@ -2998,14 +2896,38 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
               switchView("login");
             }
           })
-          .withFailureHandler(function (error) {
+          .catch(function (error) {
             hideLoading();
             switchView("login");
             reportRequestError("Gagal memeriksa sesi. Silakan coba lagi.", error);
-          })
-          .checkAuth(token);
+          });
       } else {
-        switchView("login");
+        const adminToken = localStorage.getItem(ADMIN_TOKEN_KEY);
+        if (!adminToken) {
+          switchView("login");
+          return;
+        }
+
+        showLoading();
+        gdmApi.checkAdminAuth(adminToken)
+          .then(function (res) {
+            hideLoading();
+            if (res && res.success) {
+              loadAdminDashboard();
+              loadMasterTables();
+            } else {
+              localStorage.removeItem(ADMIN_TOKEN_KEY);
+              switchView("login");
+            }
+          })
+          .catch(function (error) {
+            hideLoading();
+            switchView("login");
+            reportRequestError(
+              "Gagal memeriksa sesi admin. Silakan coba lagi.",
+              error,
+            );
+          });
       }
     };
     // =======================
@@ -3192,28 +3114,13 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       switchAdminTab(tabIds[nextIndex], true);
     });
 
-    const kpiCardGrid = document.getElementById("kpi-card-grid");
-    kpiCardGrid.addEventListener("click", (event) => {
-      const card = event.target.closest("[data-kpi-card]");
-      if (card && kpiCardGrid.contains(card)) {
-        bukaModalKPI(card.dataset.kpiCard);
-      }
-    });
-    kpiCardGrid.addEventListener("keydown", (event) => {
-      if (event.key !== "Enter" && event.key !== " ") return;
-      const card = event.target.closest('[role="button"][data-kpi-card]');
-      if (!card || !kpiCardGrid.contains(card)) return;
-      event.preventDefault();
-      bukaModalKPI(card.dataset.kpiCard);
-    });
     // Fungsi Memuat Data Statistik & Membuat Grafik
     function loadAdminDashboard() {
       switchView("admin");
       switchAdminTab("statistik");
-      loadKpiDashboard();
 
-      google.script.run
-        .withSuccessHandler(function (res) {
+      gdmApi.getRekapAnalisisAdmin(localStorage.getItem(ADMIN_TOKEN_KEY))
+        .then(function (res) {
           if (res && res.success) {
             if (!Array.isArray(res.rekap)) {
               reportRequestError("Format data rekapitulasi tidak valid.", res);
@@ -3275,10 +3182,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             showError("Gagal memuat data rekapitulasi.");
           }
         })
-        .withFailureHandler(function (err) {
+        .catch(function (err) {
           reportRequestError("Gagal memuat data rekapitulasi.", err);
-        })
-        .getRekapAnalisisAdmin(localStorage.getItem(ADMIN_TOKEN_KEY));
+        });
     }
     function loadMasterTables() {
       renderTableMessage(
@@ -3292,8 +3198,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         "Memuat data...",
       );
 
-      google.script.run
-        .withSuccessHandler((res) => {
+      gdmApi.getMasterDataAdmin(localStorage.getItem(ADMIN_TOKEN_KEY))
+        .then((res) => {
           if (res && res.success) {
             if (!Array.isArray(res.guru) || !Array.isArray(res.siswa)) {
               reportRequestError("Format data guru atau siswa tidak valid.", res);
@@ -3410,10 +3316,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             reportRequestError("Gagal memuat data guru dan siswa.", res);
           }
         })
-        .withFailureHandler(function (error) {
+        .catch(function (error) {
           reportRequestError("Gagal memuat data guru dan siswa.", error);
-        })
-        .getMasterDataAdmin(localStorage.getItem(ADMIN_TOKEN_KEY));
+        });
     }
 
     function renderTableMessage(tbody, colspan, message, className) {
@@ -3490,8 +3395,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     }
 
     function setujuiAkunGuru(username) {
-      google.script.run
-        .withSuccessHandler((res) => {
+      gdmApi.approveTeacherAccount(
+        localStorage.getItem(ADMIN_TOKEN_KEY),
+        username,
+      )
+        .then((res) => {
           if (res && res.success) {
             showSukses(res.message);
             loadMasterTables();
@@ -3502,10 +3410,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             );
           }
         })
-        .withFailureHandler((error) => {
+        .catch((error) => {
           reportRequestError("Gagal menyetujui akun guru.", error);
-        })
-        .approveTeacherAccount(localStorage.getItem(ADMIN_TOKEN_KEY), username);
+        });
     }
 
     function bukaModalAdmin(id) {
@@ -3535,8 +3442,12 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       }
 
       // Optimistic Update: Langsung reload tabel di background
-      google.script.run
-        .withSuccessHandler((res) => {
+      gdmApi.tambahMasterData(
+        localStorage.getItem(ADMIN_TOKEN_KEY),
+        tipe,
+        payload,
+      )
+        .then((res) => {
           if (res && res.success) {
             showSukses(res.message);
             loadMasterTables();
@@ -3551,18 +3462,21 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             bukaModalAdmin(`modal-tambah-${tipe}`);
           }
         })
-        .withFailureHandler((error) => {
+        .catch((error) => {
           reportRequestError("Gagal menyimpan data.", error);
           bukaModalAdmin(`modal-tambah-${tipe}`);
-        })
-        .tambahMasterData(localStorage.getItem(ADMIN_TOKEN_KEY), tipe, payload);
+        });
     }
 
     function hapusMaster(tipe, kunci) {
       if (!confirm(`Yakin ingin menghapus data ini secara permanen?`)) return;
 
-      google.script.run
-        .withSuccessHandler((res) => {
+      gdmApi.hapusMasterData(
+        localStorage.getItem(ADMIN_TOKEN_KEY),
+        tipe,
+        kunci,
+      )
+        .then((res) => {
           if (res && res.success) {
             showSukses(res.message);
             loadMasterTables();
@@ -3573,25 +3487,19 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             );
           }
         })
-        .withFailureHandler((error) => {
+        .catch((error) => {
           reportRequestError("Gagal menghapus data.", error);
-        })
-        .hapusMasterData(
-          localStorage.getItem(ADMIN_TOKEN_KEY),
-          tipe,
-          kunci,
-        );
+        });
     }
 
-    /** User_dashboard.html */
-    // ================= DATA SISWA & KELAS =================
+    // Teacher feature: student selection and incident history.
     function fetchDataSiswa() {
       globalDataMaster = {};
       const token = localStorage.getItem(TOKEN_KEY);
       showLoading();
 
-      google.script.run
-        .withSuccessHandler(function (res) {
+      gdmApi.getMasterDataSiswa(token)
+        .then(function (res) {
           hideLoading();
           if (res && res.success) {
             if (
@@ -3619,11 +3527,10 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             );
           }
         })
-        .withFailureHandler(function (error) {
+        .catch(function (error) {
           hideLoading();
           reportRequestError("Gagal memuat data siswa.", error);
-        })
-        .getMasterDataSiswa(token);
+        });
     }
     function renderDropdownKelas() {
       const selectKelas = document.getElementById("input-kelas");
@@ -3703,8 +3610,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         "text-center py-4 text-gray-500 animate-pulse",
       );
 
-      google.script.run
-        .withSuccessHandler(function (res) {
+      gdmApi.getRiwayatPoin(token, kelasDipilih, namaSiswa)
+        .then(function (res) {
           if (requestId !== riwayatRequestId) return;
           tbody.setAttribute("aria-busy", "false");
 
@@ -3762,7 +3669,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             );
           }
         })
-        .withFailureHandler(function (error) {
+        .catch(function (error) {
           if (requestId !== riwayatRequestId) return;
           tbody.setAttribute("aria-busy", "false");
           renderTableMessage(
@@ -3772,8 +3679,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             "text-center py-4 text-red-600",
           );
           reportRequestError("Gagal memuat riwayat siswa.", error);
-        })
-        .getRiwayatPoin(token, kelasDipilih, namaSiswa);
+        });
     }
     function resetDashboardView() {
       riwayatRequestId++;
@@ -3880,8 +3786,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       }, 2500);
 
       // 2. PROSES PENGECEKAN & PENYIMPANAN DI LATAR BELAKANG
-      google.script.run
-        .withSuccessHandler(function (response) {
+      gdmApi.simpanCatatan(token, nama, kelas, pelanggaran, poin)
+        .then(function (response) {
           // JIKA SERVER MENOLAK (Nama sudah diinput pada hari yang sama)
           if (!response || !response.success) {
             // Batalkan (Rollback) tampilan tabel
@@ -3902,7 +3808,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           }
           showSukses(response.message || "Catatan berhasil disimpan.");
         })
-        .withFailureHandler(function (error) {
+        .catch(function (error) {
           // Rollback jika koneksi terputus
           const elBaris = document.getElementById(barisId);
           if (elBaris) elBaris.remove();
@@ -3917,8 +3823,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             "Gagal menyimpan catatan. Periksa koneksi Anda dan coba lagi.",
             error,
           );
-        })
-        .simpanCatatan(token, nama, kelas, pelanggaran, poin);
+        });
     }
 
     // Helper untuk memperbarui label status
@@ -3934,10 +3839,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       }
     }
 
-    /** Auth.html */
-    // ==========================================
-    // UPDATE: LOGIN & REGISTER TANPA LAYAR LOADING PENUH
-    // ==========================================
+    // Authentication feature: registration and login.
 
     function handleRegister() {
       const n = document.getElementById("reg-nama").value;
@@ -3952,8 +3854,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       btn.disabled = true;
       btn.classList.add("opacity-70", "cursor-not-allowed");
 
-      google.script.run
-        .withSuccessHandler((res) => {
+      gdmApi.registerUser(u, p, n)
+        .then((res) => {
           // Kembalikan tombol ke semula
           btn.textContent = "Daftar Akun";
           btn.disabled = false;
@@ -3967,13 +3869,12 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             showError((res && res.message) || "Pendaftaran gagal.");
           }
         })
-        .withFailureHandler((error) => {
+        .catch((error) => {
           btn.textContent = "Daftar Akun";
           btn.disabled = false;
           btn.classList.remove("opacity-70", "cursor-not-allowed");
           reportRequestError("Pendaftaran gagal. Silakan coba lagi.", error);
-        })
-        .registerUser(u, p, n);
+        });
     }
 
     function handleLogin() {
@@ -3986,8 +3887,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       btn.disabled = true;
       btn.classList.add("opacity-70", "cursor-not-allowed");
 
-      google.script.run
-        .withSuccessHandler((res) => {
+      gdmApi.loginUser(u, p)
+        .then((res) => {
           // Kembalikan tombol ke semula
           btn.textContent = "Login Masuk";
           btn.disabled = false;
@@ -4007,21 +3908,18 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             showError((res && res.message) || "Username atau password tidak valid.");
           }
         })
-        .withFailureHandler((error) => {
+        .catch((error) => {
           btn.textContent = "Login Masuk";
           btn.disabled = false;
           btn.classList.remove("opacity-70", "cursor-not-allowed");
           reportRequestError("Login gagal. Silakan coba lagi.", error);
-        })
-        .loginUser(u, p);
+        });
     }
     function handleLogout() {
       localStorage.removeItem(TOKEN_KEY);
       switchView("login");
     }
-    // ==========================================
-    // LOGIKA ADMIN DASHBOARD
-    // ==========================================
+    // Admin feature: authentication and dashboard workflows.
     const ADMIN_TOKEN_KEY = "gdm_admin_token";
     function handleAdminLogin() {
       const u = document.getElementById("admin-user").value;
@@ -4032,8 +3930,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 
       btn.textContent = "Mengotentikasi...";
       btn.disabled = true;
-      google.script.run
-        .withSuccessHandler((res) => {
+      gdmApi.loginAdminAuth(u, p)
+        .then((res) => {
           btn.textContent = "Akses Dashboard";
           btn.disabled = false;
           if (res && res.success) {
@@ -4047,12 +3945,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             );
           }
         })
-        .withFailureHandler((error) => {
+        .catch((error) => {
           btn.textContent = "Akses Dashboard";
           btn.disabled = false;
           reportRequestError("Login admin gagal. Silakan coba lagi.", error);
-        })
-        .loginAdminAuth(u, p);
+        });
     }
 
     function handleAdminLogout() {
@@ -4062,216 +3959,6 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     }
 
 
-
-    /**   Modal_kpi.html  */
-
-    // Variabel global untuk menyimpan data sementara agar bisa diakses modal
-    let dataRincianKpiGlobal = null;
-
-    function loadKpiDashboard() {
-      showLoading();
-
-      const tokenAdmin = localStorage.getItem(ADMIN_TOKEN_KEY);
-
-      google.script.run
-        .withSuccessHandler(function (response) {
-          hideLoading();
-
-          if (response && response.success) {
-            if (!response.data || typeof response.data !== "object") {
-              reportRequestError("Format data KPI tidak valid.", response);
-              return;
-            }
-
-            // Simpan data di variabel global untuk modal
-            dataRincianKpiGlobal = response.data;
-
-            // Render Angka ke Card
-            document.getElementById("kpi-siswa-hari-ini").textContent =
-              response.data.siswaHariIni;
-            document.getElementById("kpi-kelas-hari-ini").textContent =
-              response.data.kelasHariIni;
-            document.getElementById("kpi-kelas-rentan-siswa").textContent =
-              response.data.kelasRentanSiswa;
-            document.getElementById("kpi-kelas-rentan-poin").textContent =
-              response.data.kelasRentanPoin;
-          } else {
-            reportRequestError(
-              (response && response.message) || "Gagal memuat data KPI.",
-              response,
-            );
-          }
-        })
-        .withFailureHandler(function (error) {
-          hideLoading();
-          reportRequestError("Gagal memuat data KPI.", error);
-        })
-        .getKpiHarianMingguanAdmin(tokenAdmin);
-    }
-
-    // Fungsi untuk Membuka dan Merender Isi Modal
-    function bukaModalKPI(jenisCard) {
-      if (!dataRincianKpiGlobal) {
-        showError("Data belum siap, silakan tunggu sesaat.");
-        return;
-      }
-
-      const title = document.getElementById("modal-kpi-title");
-      const thead = document.getElementById("modal-kpi-thead");
-      const tbody = document.getElementById("modal-kpi-tbody");
-      const standardHeaderClass =
-        "px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase";
-      const standardCellClass = "px-4 py-2 text-sm text-gray-700";
-      const views = {
-        siswaHariIni: {
-          title: () => "Daftar Siswa Terlambat Hari Ini",
-          rows: (data) => data.rincianSiswaHariIni,
-          emptyMessage: "Belum ada pelanggaran hari ini.",
-          columns: [
-            {
-              label: "No",
-              headerClass: `${standardHeaderClass} text-center`,
-              cellClass:
-                "px-4 py-2 text-sm font-semibold text-gray-800 text-center",
-              value: (_item, index) => index + 1,
-            },
-            {
-              label: "Kelas",
-              headerClass: standardHeaderClass,
-              cellClass: "px-4 py-2 text-sm font-semibold text-gray-800",
-              value: (item) => item.kelas,
-            },
-            {
-              label: "Nama Siswa",
-              headerClass: standardHeaderClass,
-              cellClass: `${standardCellClass} font-medium`,
-              value: (item) => item.nama,
-            },
-            {
-              label: "Waktu Log",
-              headerClass: standardHeaderClass,
-              cellClass: "px-4 py-2 text-sm text-gray-500",
-              value: (item) => item.waktu,
-            },
-            {
-              label: "Poin",
-              headerClass: standardHeaderClass,
-              cellClass: "px-4 py-2 text-sm text-red-600 font-bold",
-              value: (item) => `+${item.poin}`,
-            },
-          ],
-        },
-        kelasHariIni: {
-          title: () => "Daftar Kelas Terlambat Hari Ini",
-          rows: (data) => data.rincianKelasHariIni,
-          emptyMessage: "Belum ada pelanggaran hari ini.",
-          columns: [
-            {
-              label: "No",
-              headerClass: `${standardHeaderClass} text-center`,
-              cellClass:
-                "px-4 py-2 text-sm font-semibold text-gray-800 text-center",
-              value: (_item, index) => index + 1,
-            },
-            {
-              label: "Kelas",
-              headerClass: standardHeaderClass,
-              cellClass: "px-4 py-2 text-sm font-semibold text-gray-800",
-              value: (item) => item.kelas,
-            },
-            {
-              label: "Jumlah Pelanggaran (Siswa)",
-              headerClass: standardHeaderClass,
-              cellClass: standardCellClass,
-              value: (item) => `${item.jumlahPelanggaran} Pelanggaran`,
-            },
-          ],
-        },
-        kelasRentanSiswa: {
-          title: (data) =>
-            `Siswa Bermasalah di Kelas ${data.namaKelasRentanSiswa || "-"} (Pekan Ini)`,
-          rows: (data) => data.rincianKelasRentanSiswa,
-          emptyMessage: "Tidak ada data pekan ini.",
-          columns: [
-            {
-              label: "Kelas",
-              headerClass: standardHeaderClass,
-              cellClass: "px-4 py-2 text-sm font-semibold text-gray-800",
-              value: (item) => item.kelas,
-            },
-            {
-              label: "Nama Siswa",
-              headerClass: standardHeaderClass,
-              cellClass: `${standardCellClass} font-medium`,
-              value: (item) => item.nama,
-            },
-            {
-              label: "Total Poin Pekan Ini",
-              headerClass: standardHeaderClass,
-              cellClass: "px-4 py-2 text-sm text-red-600 font-bold",
-              value: (item) => item.poinAkumulasi,
-            },
-          ],
-        },
-        kelasRentanPoin: {
-          title: (data) =>
-            `Rincian Poin Kelas ${data.namaKelasRentanPoin || "-"} (Pekan Ini)`,
-          rows: (data) => data.rincianKelasRentanPoin,
-          emptyMessage: "Tidak ada data pekan ini.",
-          columns: [
-            {
-              label: "Kelas",
-              headerClass: standardHeaderClass,
-              cellClass: "px-4 py-2 text-sm font-semibold text-gray-800",
-              value: (item) => item.kelas,
-            },
-            {
-              label: "Nama Siswa",
-              headerClass: standardHeaderClass,
-              cellClass: `${standardCellClass} font-medium`,
-              value: (item) => item.nama,
-            },
-            {
-              label: "Total Poin Pekan Ini",
-              headerClass: standardHeaderClass,
-              cellClass: "px-4 py-2 text-sm text-purple-600 font-bold",
-              value: (item) => item.poinAkumulasi,
-            },
-          ],
-        },
-      };
-      const config = views[jenisCard];
-      if (!config) {
-        showError("Jenis rincian KPI tidak dikenal.");
-        return;
-      }
-
-      const rows = config.rows(dataRincianKpiGlobal);
-      if (!Array.isArray(rows)) {
-        reportRequestError("Format rincian KPI tidak valid.", rows);
-        return;
-      }
-
-      title.textContent = config.title(dataRincianKpiGlobal);
-      const rendered = renderTableBody(
-        tbody,
-        rows,
-        config.columns,
-        config.emptyMessage,
-        {
-          thead,
-          rowClass: "hover:bg-gray-50",
-          emptyClass: "text-center py-4",
-        },
-      );
-      if (!rendered) return;
-      openDialog("modal-kpi", "[data-dialog-dismiss]");
-    }
-
-    // Fungsi untuk Menutup Modal
-    function tutupModalKPI() {
-      closeDialog("modal-kpi");
-    }
 
   </script>
   <script>
