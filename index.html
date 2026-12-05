@@ -13,6 +13,11 @@
   <link rel="apple-touch-icon" href="logoman1.svg" />
   <link rel="manifest" href="manifest.json" />
   <style>
+    :focus-visible {
+      outline: 3px solid #2563eb;
+      outline-offset: 2px;
+    }
+
     *,
     ::before,
     ::after {
@@ -2049,6 +2054,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   <!-- KUMPULAN MODAL AWAL -->
   <!-- START: MODAL LOADING DATA -->
   <div id="loading"
+    role="status" aria-live="polite" aria-busy="false" aria-hidden="true"
     class="fixed inset-0 bg-white/80 backdrop-blur-sm z-50 flex flex-col items-center justify-center hidden">
     <!-- Pemanggilan logo ke 1 -->
     <div class="w-12 h-12 mb-2 text-green-700 transition-transform duration-300 hover:scale-110 hover:-rotate-3">
@@ -2064,6 +2070,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 
   <!-- START: MODAL KONFIRMASI -->
   <div id="modal-konfirmasi"
+    role="alertdialog" aria-modal="true" aria-labelledby="modal-konfirmasi-title"
+    aria-describedby="modal-konfirmasi-description" aria-hidden="true"
     class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex-col items-center justify-center p-4 transition-opacity">
     <div class="bg-white rounded-2xl shadow-2xl w-full max-w-md overflow-hidden transform transition-all">
       <!-- Header Modal -->
@@ -2073,15 +2081,16 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             <path
               d="M11 15H13V17H11V15ZM11 7H13V13H11V7ZM12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2ZM12 20C7.59 20 4 16.41 4 12C4 7.59 7.59 4 12 4C16.41 4 20 7.59 20 12C20 16.41 16.41 20 12 20Z" />
           </svg>
-          <span>Konfirmasi Catatan</span>
+          <span id="modal-konfirmasi-title">Konfirmasi Catatan</span>
         </h3>
       </div>
 
       <!-- Isi Modal -->
       <div class="p-6 text-gray-700">
         <p class="mb-5 text-center text-sm">
-          Apakah Anda yakin ingin menambahkan poin keterlambatan kepada siswa
+          <span id="modal-konfirmasi-description">Apakah Anda yakin ingin menambahkan poin keterlambatan kepada siswa
           ini?
+          </span>
         </p>
 
         <!-- Kotak Data Siswa -->
@@ -2111,11 +2120,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 
         <!-- Tombol Aksi -->
         <div class="flex space-x-3">
-          <button onclick="tutupModal()"
+          <button type="button" data-dialog-dismiss onclick="tutupModal()"
             class="flex-1 bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold py-2.5 px-4 rounded-lg transition duration-200">
             Batalkan
           </button>
-          <button onclick="prosesSimpanCatatan()"
+          <button type="button" onclick="prosesSimpanCatatan()"
             class="flex-1 bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-4 rounded-lg shadow-md transition duration-200 flex justify-center items-center">
             Ya, Simpan
           </button>
@@ -2126,6 +2135,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   <!-- END: MODAL KONFIRMASI -->
   <!-- START: MODAL SUKSES -->
   <div id="modal-sukses"
+    role="alertdialog" aria-modal="true" aria-labelledby="modal-sukses-title"
+    aria-describedby="modal-sukses-msg" aria-hidden="true"
     class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex-col items-center justify-center p-4 transition-opacity">
     <div
       class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden transform transition-all text-center p-6">
@@ -2134,9 +2145,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           <path d="M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41z" />
         </svg>
       </div>
-      <h3 class="text-xl font-bold text-gray-800 mb-2">Berhasil!</h3>
+      <h3 id="modal-sukses-title" class="text-xl font-bold text-gray-800 mb-2">Berhasil!</h3>
       <p id="modal-sukses-msg" class="text-gray-600 mb-6">Proses berhasil.</p>
-      <button onclick="tutupModalSukses()"
+      <button type="button" data-dialog-dismiss onclick="tutupModalSukses()"
         class="w-full bg-green-600 hover:bg-green-700 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200">
         OK, Mengerti
       </button>
@@ -2146,6 +2157,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 
   <!-- START: MODAL ERROR / PERINGATAN -->
   <div id="modal-error"
+    role="alertdialog" aria-modal="true" aria-labelledby="modal-error-title"
+    aria-describedby="modal-error-msg" aria-hidden="true"
     class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex-col items-center justify-center p-4 transition-opacity">
     <div
       class="bg-white rounded-2xl shadow-2xl w-full max-w-sm overflow-hidden transform transition-all text-center p-6">
@@ -2155,11 +2168,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             d="M12 2C6.48 2 2 6.48 2 12C2 17.52 6.48 22 12 22C17.52 22 22 17.52 22 12C22 6.48 17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z" />
         </svg>
       </div>
-      <h3 class="text-xl font-bold text-gray-800 mb-2">Peringatan</h3>
+      <h3 id="modal-error-title" class="text-xl font-bold text-gray-800 mb-2">Peringatan</h3>
       <p id="modal-error-msg" class="text-gray-600 mb-6">
         Terjadi kesalahan.
       </p>
-      <button onclick="tutupModalError()"
+      <button type="button" data-dialog-dismiss onclick="tutupModalError()"
         class="w-full bg-red-600 hover:bg-red-700 text-white font-bold py-2.5 px-4 rounded-lg transition duration-200">
         Tutup
       </button>
@@ -2167,23 +2180,23 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   </div>
   <!-- END: MODAL ERROR -->
   <!-- VIEW: ADMIN LOGIN -->
-  <div id="view-admin-login" class="hidden flex-1 flex items-center justify-center p-4">
+  <div id="view-admin-login" aria-hidden="true" class="hidden flex-1 flex items-center justify-center p-4">
     <div class="bg-gray-900 p-8 rounded-xl shadow-2xl w-full max-w-md border-t-4 border-gray-600">
-      <h2 class="text-2xl font-bold text-white mb-6 text-center">
+      <h1 class="text-2xl font-bold text-white mb-6 text-center">
         GDM Admin Panel
-      </h2>
+      </h1>
       <form id="form-admin-login" onsubmit="
             event.preventDefault();
             handleAdminLogin();
           " class="space-y-4">
         <div>
-          <label class="block text-sm font-semibold text-gray-300">Username Admin</label>
-          <input type="text" id="admin-user"
+          <label for="admin-user" class="block text-sm font-semibold text-gray-300">Username Admin</label>
+          <input type="text" id="admin-user" autocomplete="username" required
             class="w-full mt-1 p-2 bg-gray-800 text-white border border-gray-700 rounded-md outline-none" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-gray-300">Password</label>
-          <input type="password" id="admin-pass"
+          <label for="admin-pass" class="block text-sm font-semibold text-gray-300">Password</label>
+          <input type="password" id="admin-pass" autocomplete="current-password" required
             class="w-full mt-1 p-2 bg-gray-800 text-white border border-gray-700 rounded-md outline-none" />
         </div>
         <button type="submit"
@@ -2197,27 +2210,27 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     </div>
   </div>
   <!-- VIEW: LOGIN & REGISTER -->
-  <div id="view-login" class="hidden flex-1 flex items-center justify-center p-4">
+  <div id="view-login" aria-hidden="true" class="hidden flex-1 flex items-center justify-center p-4">
     <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md border-t-4 border-green-600">
       <div class="flex items-center justify-center space-x-2 mb-6">
         <!-- Pemanggilan logo ke 2 -->
         <svg class="w-7 h-7 object-contain" viewBox="0 0 4978.92 4978.92" role="img" aria-label="Logo GDM">
           <use href="#logo-gdm" xlink:href="#logo-gdm"></use>
         </svg>
-        <h2 class="text-2xl font-bold text-green-700">GDM Login</h2>
+        <h1 class="text-2xl font-bold text-green-700">GDM Login</h1>
       </div>
       <form id="form-login" onsubmit="
             event.preventDefault();
             handleLogin();
           " class="space-y-4">
         <div>
-          <label class="block text-sm font-semibold text-gray-700">Username</label>
-          <input type="text" id="login-user" placeholder="Contoh: budi123" required
+          <label for="login-user" class="block text-sm font-semibold text-gray-700">Username</label>
+          <input type="text" id="login-user" autocomplete="username" placeholder="Contoh: budi123" required
             class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 outline-none" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-gray-700">Password</label>
-          <input type="password" id="login-pass" placeholder="Masukkan password Anda..." required
+          <label for="login-pass" class="block text-sm font-semibold text-gray-700">Password</label>
+          <input type="password" id="login-pass" autocomplete="current-password" placeholder="Masukkan password Anda..." required
             class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-green-500 outline-none" />
         </div>
         <button type="submit"
@@ -2227,8 +2240,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       </form>
       <p class="text-sm text-center mt-4 text-gray-600">
         Belum punya akun?
-        <a href="#" onclick="switchView('register')" class="text-green-600 font-bold hover:underline">Daftar Akun
-          Baru</a>
+        <button type="button" onclick="switchView('register')" class="text-green-600 font-bold hover:underline">Daftar Akun
+          Baru</button>
       </p>
       <button type="button" onclick="switchView('admin-login')"
         class="mt-6 text-xs text-gray-400 hover:text-gray-600 underline w-full text-center">
@@ -2237,11 +2250,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     </div>
   </div>
 
-  <div id="view-register" class="hidden flex-1 flex items-center justify-center p-4">
+  <div id="view-register" aria-hidden="true" class="hidden flex-1 flex items-center justify-center p-4">
     <div class="bg-white p-8 rounded-xl shadow-lg w-full max-w-md border-t-4 border-blue-600">
-      <h2 class="text-2xl font-bold text-center text-blue-700 mb-6">
+      <h1 class="text-2xl font-bold text-center text-blue-700 mb-6">
         Daftar Akun Guru
-      </h2>
+      </h1>
       <p class="text-sm text-center text-gray-600 mb-4">
         Akun baru hanya dapat digunakan setelah disetujui admin.
       </p>
@@ -2250,18 +2263,18 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             handleRegister();
           " class="space-y-4">
         <div>
-          <label class="block text-sm font-semibold text-gray-700">Nama Lengkap</label>
-          <input type="text" id="reg-nama" placeholder="Contoh: Budi Santoso, S.Pd." required
+          <label for="reg-nama" class="block text-sm font-semibold text-gray-700">Nama Lengkap</label>
+          <input type="text" id="reg-nama" autocomplete="name" placeholder="Contoh: Budi Santoso, S.Pd." required
             class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-gray-700">Username Baru</label>
-          <input type="text" id="reg-user" placeholder="Gunakan huruf dan angka tanpa spasi..." required
+          <label for="reg-user" class="block text-sm font-semibold text-gray-700">Username Baru</label>
+          <input type="text" id="reg-user" autocomplete="username" placeholder="Gunakan huruf dan angka tanpa spasi..." required
             class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <div>
-          <label class="block text-sm font-semibold text-gray-700">Password</label>
-          <input type="password" id="reg-pass" placeholder="Buat password yang kuat..." required
+          <label for="reg-pass" class="block text-sm font-semibold text-gray-700">Password</label>
+          <input type="password" id="reg-pass" autocomplete="new-password" placeholder="Buat password yang kuat..." required
             class="w-full mt-1 p-2 border border-gray-300 rounded-md focus:ring-2 focus:ring-blue-500 outline-none" />
         </div>
         <button type="submit"
@@ -2270,12 +2283,12 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         </button>
       </form>
       <p class="text-sm text-center mt-4 text-gray-600">
-        <a href="#" onclick="switchView('login')" class="text-blue-600 font-bold hover:underline">Kembali Login</a>
+        <button type="button" onclick="switchView('login')" class="text-blue-600 font-bold hover:underline">Kembali Login</button>
       </p>
     </div>
   </div>
   <!-- VIEW: ADMIN DASHBOARD -->
-  <div id="view-admin" class="hidden flex flex-col h-screen bg-gray-50">
+  <div id="view-admin" aria-hidden="true" class="hidden flex flex-col h-screen bg-gray-50">
     <!-- Top Navbar Admin -->
     <div class="bg-blue-800 text-white p-4 shadow-md flex justify-between items-center">
       <h1 class="text-xl font-bold flex items-center space-x-2">
@@ -2293,34 +2306,34 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     </div>
 
     <!-- Menu Tabs -->
-    <div class="flex bg-white border-b shadow-sm text-sm font-semibold">
-      <button id="btn-tab-statistik" onclick="switchAdminTab('statistik')"
+    <div id="admin-tablist" role="tablist" aria-label="Menu admin" class="flex bg-white border-b shadow-sm text-sm font-semibold">
+      <button id="btn-tab-statistik" type="button" role="tab" aria-selected="true" aria-controls="tab-statistik" tabindex="0" onclick="switchAdminTab('statistik')"
         class="flex-1 py-3 text-blue-700 border-b-2 border-blue-700">
         Statistik
       </button>
-      <button id="btn-tab-guru" onclick="switchAdminTab('guru')" class="flex-1 py-3 text-gray-500 hover:text-blue-700">
+      <button id="btn-tab-guru" type="button" role="tab" aria-selected="false" aria-controls="tab-guru" tabindex="-1" onclick="switchAdminTab('guru')" class="flex-1 py-3 text-gray-500 hover:text-blue-700">
         Data Guru
       </button>
-      <button id="btn-tab-siswa" onclick="switchAdminTab('siswa')"
+      <button id="btn-tab-siswa" type="button" role="tab" aria-selected="false" aria-controls="tab-siswa" tabindex="-1" onclick="switchAdminTab('siswa')"
         class="flex-1 py-3 text-gray-500 hover:text-blue-700">
         Data Siswa
       </button>
     </div>
     <!-- Start - Bungkus bagian yang ingin dicetak di dalam div ini -->
-    <div id="area-cetak">
+    <main id="area-cetak">
       <div class="kop-laporan"></div>
       <div class="p-4 overflow-y-auto pb-20">
         <!-- TAB 1: REKAPITULASI ANALISIS PELANGGARAN -->
-        <div id="tab-statistik" class="space-y-4">
+        <div id="tab-statistik" role="tabpanel" aria-labelledby="btn-tab-statistik" tabindex="0" class="space-y-4">
           <!-- Container KPI Insight -->
           <div class="mb-8">
-            <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">
+            <h2 id="status-heading" class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">
               Analisis Keterlambatan Terkini
             </h2>
 
-            <div class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div id="kpi-card-grid" class="grid grid-cols-2 md:grid-cols-2 lg:grid-cols-4 gap-4">
               <!-- KPI 1 -->
-              <div onclick="bukaModalKPI('siswaHariIni')"
+              <div role="button" tabindex="0" aria-haspopup="dialog" aria-controls="modal-kpi" data-kpi-card="siswaHariIni"
                 class="cursor-pointer hover:shadow-lg transition bg-red-50 border-l-4 border-red-500 rounded-lg shadow p-4 flex flex-col justify-between">
                 <h3 class="text-sm font-semibold text-red-700 uppercase tracking-wider">
                   Siswa Terlambat (Hari Ini)
@@ -2335,7 +2348,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
               </div>
 
               <!-- KPI 2 -->
-              <div onclick="bukaModalKPI('kelasHariIni')"
+              <div role="button" tabindex="0" aria-haspopup="dialog" aria-controls="modal-kpi" data-kpi-card="kelasHariIni"
                 class="cursor-pointer hover:shadow-lg transition bg-orange-50 border-l-4 border-orange-500 rounded-lg shadow p-4 flex flex-col justify-between">
                 <h3 class="text-sm font-semibold text-orange-700 uppercase tracking-wider">
                   Kelas Terlambat (Hari Ini)
@@ -2350,7 +2363,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
               </div>
 
               <!-- KPI 3 -->
-              <div onclick="bukaModalKPI('kelasRentanSiswa')"
+              <div role="button" tabindex="0" aria-haspopup="dialog" aria-controls="modal-kpi" data-kpi-card="kelasRentanSiswa"
                 class="cursor-pointer hover:shadow-lg transition bg-blue-50 border-l-4 border-blue-500 rounded-lg shadow p-4 flex flex-col justify-between">
                 <h3 class="text-sm font-semibold text-blue-700 uppercase tracking-wider">
                   Siswa Terlambat Terbanyak
@@ -2362,7 +2375,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
               </div>
 
               <!-- KPI 4 -->
-              <div onclick="bukaModalKPI('kelasRentanPoin')"
+              <div role="button" tabindex="0" aria-haspopup="dialog" aria-controls="modal-kpi" data-kpi-card="kelasRentanPoin"
                 class="cursor-pointer hover:shadow-lg transition bg-purple-50 border-l-4 border-purple-500 rounded-lg shadow p-4 flex flex-col justify-between">
                 <h3 class="text-sm font-semibold text-purple-700 uppercase tracking-wider">
                   Poin Terlambat Tertinggi
@@ -2424,7 +2437,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             <div class="flex items-center justify-between p-4 border-b border-gray-100">
               <div class="flex items-center gap-2">
                 <span class="text-lg">📋</span>
-                <h3 class="font-bold text-gray-800 text-sm">
+                <h3 id="rekap-table-title" class="font-bold text-gray-800 text-sm">
                   Rekapitulasi Terlambat
                 </h3>
               </div>
@@ -2437,21 +2450,21 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 
             <!-- Kontainer Tabel (Scrollable Horizontal jika di layar HP) -->
             <div class="overflow-x-auto">
-              <table class="w-full text-left text-sm">
+              <table aria-labelledby="rekap-table-title" class="w-full text-left text-sm">
                 <thead
                   class="bg-gray-50/80 text-xs font-bold text-gray-500 uppercase tracking-wider border-b border-gray-100">
                   <tr>
-                    <th class="px-4 py-3 text-center">No</th>
-                    <th class="px-4 py-3">Nama Siswa</th>
-                    <th class="px-4 py-3 text-center">Kelas</th>
-                    <th class="px-4 py-3 text-center">Total Poin</th>
-                    <th class="px-4 py-3 text-center">Tindak Lanjut</th>
+                    <th scope="col" class="px-4 py-3 text-center">No</th>
+                    <th scope="col" class="px-4 py-3">Nama Siswa</th>
+                    <th scope="col" class="px-4 py-3 text-center">Kelas</th>
+                    <th scope="col" class="px-4 py-3 text-center">Total Poin</th>
+                    <th scope="col" class="px-4 py-3 text-center">Tindak Lanjut</th>
                   </tr>
                 </thead>
                 <tbody id="tbody-rekap-analisis" class="divide-y divide-gray-100 text-gray-700">
                   <!-- Data dari JavaScript akan dirender otomatis di sini -->
                   <tr>
-                    <td colspan="4" class="text-center py-6 text-gray-400">
+                    <td colspan="5" class="text-center py-6 text-gray-400">
                       Memuat data analisis...
                     </td>
                   </tr>
@@ -2461,9 +2474,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           </div>
         </div>
         <!-- TAB 2: DATA GURU -->
-        <div id="tab-guru" class="hidden space-y-4">
+        <div id="tab-guru" role="tabpanel" aria-labelledby="btn-tab-guru" tabindex="0" class="hidden space-y-4">
           <div class="flex justify-between items-center">
-            <h2 class="font-bold text-gray-800">Manajemen Akun Guru</h2>
+            <h2 id="guru-table-title" class="font-bold text-gray-800">Manajemen Akun Guru</h2>
             <button onclick="bukaModalAdmin('modal-tambah-guru')"
               class="bg-blue-600 text-white text-xs px-3 py-2 rounded-lg font-bold shadow hover:bg-blue-700">
               + Tambah Guru
@@ -2471,13 +2484,13 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           </div>
           <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
             <div class="overflow-x-auto">
-              <table class="min-w-full divide-y divide-gray-200 text-sm">
+              <table aria-labelledby="guru-table-title" class="min-w-full divide-y divide-gray-200 text-sm">
                 <thead class="bg-gray-50 text-gray-500">
                   <tr>
-                    <th class="px-4 py-3 text-left">Nama Guru</th>
-                    <th class="px-4 py-3 text-left">Username</th>
-                    <th class="px-4 py-3 text-center">Status</th>
-                    <th class="px-4 py-3 text-center">Aksi</th>
+                    <th scope="col" class="px-4 py-3 text-left">Nama Guru</th>
+                    <th scope="col" class="px-4 py-3 text-left">Username</th>
+                    <th scope="col" class="px-4 py-3 text-center">Status</th>
+                    <th scope="col" class="px-4 py-3 text-center">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="tbody-guru" class="divide-y divide-gray-200"></tbody>
@@ -2487,9 +2500,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         </div>
 
         <!-- TAB 3: DATA SISWA -->
-        <div id="tab-siswa" class="hidden space-y-4">
+        <div id="tab-siswa" role="tabpanel" aria-labelledby="btn-tab-siswa" tabindex="0" class="hidden space-y-4">
           <div class="flex justify-between items-center">
-            <h2 class="font-bold text-gray-800">Manajemen Data Siswa</h2>
+            <h2 id="siswa-table-title" class="font-bold text-gray-800">Manajemen Data Siswa</h2>
             <button onclick="bukaModalAdmin('modal-tambah-siswa')"
               class="bg-blue-600 text-white text-xs px-3 py-2 rounded-lg font-bold shadow hover:bg-blue-700">
               + Tambah Siswa
@@ -2497,13 +2510,13 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           </div>
           <div class="bg-white rounded-xl shadow-sm border overflow-hidden">
             <div class="overflow-x-auto">
-              <table class="min-w-full divide-y divide-gray-200 text-sm">
+              <table aria-labelledby="siswa-table-title" class="min-w-full divide-y divide-gray-200 text-sm">
                 <thead class="bg-gray-50 text-gray-500">
                   <tr>
-                    <th class="px-4 py-3 text-left">NIS</th>
-                    <th class="px-4 py-3 text-left">Nama Siswa</th>
-                    <th class="px-4 py-3 text-left">Kelas</th>
-                    <th class="px-4 py-3 text-center">Aksi</th>
+                    <th scope="col" class="px-4 py-3 text-left">NIS</th>
+                    <th scope="col" class="px-4 py-3 text-left">Nama Siswa</th>
+                    <th scope="col" class="px-4 py-3 text-left">Kelas</th>
+                    <th scope="col" class="px-4 py-3 text-center">Aksi</th>
                   </tr>
                 </thead>
                 <tbody id="tbody-siswa" class="divide-y divide-gray-200"></tbody>
@@ -2512,54 +2525,62 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           </div>
         </div>
       </div>
-    </div>
-    <!-- End - Bungkus bagian yang ingin dicetak di dalam div ini -->
+    </main>
+    <!-- End - Bungkus bagian yang ingin dicetak di dalam main ini -->
   </div>
   <!-- MODAL TAMBAH GURU -->
   <div id="modal-tambah-guru"
+    role="dialog" aria-modal="true" aria-labelledby="modal-tambah-guru-title" aria-hidden="true"
     class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex-col items-center justify-center p-4">
     <div class="bg-white p-6 rounded-xl w-full max-w-sm">
-      <h3 class="font-bold text-lg mb-4">Tambah Akun Guru</h3>
-      <div class="space-y-3">
-        <input type="text" id="new-guru-nama" placeholder="Nama Lengkap & Gelar" class="w-full p-2 border rounded" />
-        <input type="text" id="new-guru-user" placeholder="Username" class="w-full p-2 border rounded" />
-        <input type="password" id="new-guru-pass" placeholder="Password" class="w-full p-2 border rounded" />
+      <h3 id="modal-tambah-guru-title" class="font-bold text-lg mb-4">Tambah Akun Guru</h3>
+      <form onsubmit="event.preventDefault(); simpanDataBaru('guru');" class="space-y-3">
+        <label for="new-guru-nama" class="block text-sm font-semibold">Nama lengkap & gelar</label>
+        <input type="text" id="new-guru-nama" autocomplete="name" required class="w-full p-2 border rounded" />
+        <label for="new-guru-user" class="block text-sm font-semibold">Username</label>
+        <input type="text" id="new-guru-user" autocomplete="username" required class="w-full p-2 border rounded" />
+        <label for="new-guru-pass" class="block text-sm font-semibold">Password</label>
+        <input type="password" id="new-guru-pass" autocomplete="new-password" required class="w-full p-2 border rounded" />
         <div class="flex space-x-2 pt-2">
-          <button onclick="tutupModalAdmin('modal-tambah-guru')"
+          <button type="button" data-dialog-dismiss onclick="tutupModalAdmin('modal-tambah-guru')"
             class="flex-1 bg-gray-200 text-gray-700 py-2 rounded font-bold">
             Batal
           </button>
-          <button onclick="simpanDataBaru('guru')" class="flex-1 bg-blue-600 text-white py-2 rounded font-bold">
+          <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded font-bold">
             Simpan
           </button>
         </div>
-      </div>
+      </form>
     </div>
   </div>
 
   <!-- MODAL TAMBAH SISWA -->
   <div id="modal-tambah-siswa"
+    role="dialog" aria-modal="true" aria-labelledby="modal-tambah-siswa-title" aria-hidden="true"
     class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 hidden flex-col items-center justify-center p-4">
     <div class="bg-white p-6 rounded-xl w-full max-w-sm">
-      <h3 class="font-bold text-lg mb-4">Tambah Data Siswa</h3>
-      <div class="space-y-3">
-        <input type="text" id="new-siswa-nis" placeholder="NIS / NISN" class="w-full p-2 border rounded" />
-        <input type="text" id="new-siswa-nama" placeholder="Nama Lengkap Siswa" class="w-full p-2 border rounded" />
-        <input type="text" id="new-siswa-kelas" placeholder="Kelas (contoh: 10 A)" class="w-full p-2 border rounded" />
+      <h3 id="modal-tambah-siswa-title" class="font-bold text-lg mb-4">Tambah Data Siswa</h3>
+      <form onsubmit="event.preventDefault(); simpanDataBaru('siswa');" class="space-y-3">
+        <label for="new-siswa-nis" class="block text-sm font-semibold">NIS / NISN</label>
+        <input type="text" id="new-siswa-nis" required class="w-full p-2 border rounded" />
+        <label for="new-siswa-nama" class="block text-sm font-semibold">Nama lengkap</label>
+        <input type="text" id="new-siswa-nama" autocomplete="name" required class="w-full p-2 border rounded" />
+        <label for="new-siswa-kelas" class="block text-sm font-semibold">Kelas (contoh: 10 A)</label>
+        <input type="text" id="new-siswa-kelas" required class="w-full p-2 border rounded" />
         <div class="flex space-x-2 pt-2">
-          <button onclick="tutupModalAdmin('modal-tambah-siswa')"
+          <button type="button" data-dialog-dismiss onclick="tutupModalAdmin('modal-tambah-siswa')"
             class="flex-1 bg-gray-200 text-gray-700 py-2 rounded font-bold">
             Batal
           </button>
-          <button onclick="simpanDataBaru('siswa')" class="flex-1 bg-blue-600 text-white py-2 rounded font-bold">
+          <button type="submit" class="flex-1 bg-blue-600 text-white py-2 rounded font-bold">
             Simpan
           </button>
         </div>
-      </div>
+      </form>
     </div>
   </div>
   <!-- VIEW: USER DASHBOARD -->
-  <div id="view-dashboard" class="hidden flex-1 flex-col">
+  <div id="view-dashboard" aria-hidden="true" class="hidden flex-1 flex-col">
     <nav class="bg-green-700 text-white p-4 shadow-md flex justify-between items-center">
       <div class="flex items-center space-x-2">
         <div class="w-7 h-7 text-white fill-current">
@@ -2568,7 +2589,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             <use href="#logo-gdm" xlink:href="#logo-gdm"></use>
           </svg>
         </div>
-        <span class="text-2xl font-bold">GDM</span>
+        <h1 class="text-2xl font-bold">GDM</h1>
       </div>
       <div class="flex items-center space-x-4">
         <div class="text-sm text-right">
@@ -2585,7 +2606,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
         <!-- FORM -->
         <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-green-600 h-fit">
-          <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">
+          <h2 id="riwayat-heading" class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">
             📝 Catat Keterlambatan
           </h2>
           <form id="form-catat" onsubmit="
@@ -2593,14 +2614,14 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
                 submitCatatan();
               " class="space-y-4">
             <div>
-              <label class="block text-sm font-semibold">Pilih Kelas</label>
+              <label for="input-kelas" class="block text-sm font-semibold">Pilih Kelas</label>
               <select id="input-kelas" class="w-full mt-1 p-2 border rounded-md bg-gray-50"
                 onchange="updateSiswaDropdown()" required>
                 <option value="">-- Menunggu Data... --</option>
               </select>
             </div>
             <div>
-              <label class="block text-sm font-semibold">Pilih Siswa</label>
+              <label for="input-siswa" class="block text-sm font-semibold">Pilih Siswa</label>
               <select id="input-siswa" class="w-full mt-1 p-2 border rounded-md bg-gray-50"
                 onchange="fetchRiwayatSiswa()" required disabled>
                 <option value="">-- Pilih Kelas Dahulu --</option>
@@ -2620,7 +2641,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           <div class="bg-white p-6 rounded-xl shadow-md border-t-4 border-blue-600">
             <h2 class="text-xl font-bold text-gray-800 mb-4 border-b pb-2">
               📊 Status Poin:
-              <span id="display-nama-siswa" class="text-blue-600">Pilih Siswa...</span>
+              <span id="display-nama-siswa" aria-live="polite" class="text-blue-600">Pilih Siswa...</span>
             </h2>
             <div class="grid grid-cols-2 md:grid-cols-4 gap-4 text-center">
               <div class="bg-gray-50 p-3 rounded-lg border">
@@ -2662,24 +2683,24 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
               📜 Riwayat Catatan Poin
             </h2>
             <div class="overflow-y-auto max-h-64 border rounded-md">
-              <table class="min-w-full text-left text-sm whitespace-nowrap">
+              <table aria-labelledby="riwayat-heading" class="min-w-full text-left text-sm whitespace-nowrap">
                 <thead class="uppercase tracking-wider border-b-2 border-gray-200 bg-gray-50 sticky top-0">
                   <tr>
-                    <th class="px-4 py-3 font-bold text-gray-600">Tanggal</th>
-                    <th class="px-4 py-3 font-bold text-gray-600">
+                    <th scope="col" class="px-4 py-3 font-bold text-gray-600">Tanggal</th>
+                    <th scope="col" class="px-4 py-3 font-bold text-gray-600">
                       Nama Siswa
                     </th>
                     <!-- Kolom Baru -->
-                    <th class="px-4 py-3 font-bold text-gray-600">
+                    <th scope="col" class="px-4 py-3 font-bold text-gray-600">
                       Pelanggaran
                     </th>
-                    <th class="px-4 py-3 font-bold text-gray-600 text-center">
+                    <th scope="col" class="px-4 py-3 font-bold text-gray-600 text-center">
                       Poin
                     </th>
-                    <th class="px-4 py-3 font-bold text-gray-600">Guru</th>
+                    <th scope="col" class="px-4 py-3 font-bold text-gray-600">Guru</th>
                   </tr>
                 </thead>
-                <tbody id="table-body-riwayat">
+                <tbody id="table-body-riwayat" aria-live="polite" aria-busy="false">
                   <tr>
                     <td colspan="5" class="text-center py-6 text-gray-400 italic">
                       Pilih kelas untuk melihat riwayat...
@@ -2696,7 +2717,8 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
   <!-- ============================================== -->
   <!-- MODAL PEMBUKTIAN DATA KPI (Letakkan sebelum </body>) -->
   <!-- ============================================== -->
-  <div id="modal-kpi" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+  <div id="modal-kpi" role="dialog" aria-modal="true" aria-labelledby="modal-kpi-title" aria-hidden="true"
+    class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
     <div
       class="bg-white rounded-lg shadow-2xl w-11/12 md:w-3/4 lg:w-1/2 max-h-[85vh] flex flex-col transform transition-all">
       <!-- Modal Header -->
@@ -2704,7 +2726,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         <h3 class="text-lg font-bold text-gray-800" id="modal-kpi-title">
           Rincian Data
         </h3>
-        <button onclick="tutupModalKPI()" class="text-gray-400 hover:text-red-500 focus:outline-none">
+        <button type="button" data-dialog-dismiss aria-label="Tutup rincian KPI" onclick="tutupModalKPI()" class="text-gray-400 hover:text-red-500">
           <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
           </svg>
@@ -2713,7 +2735,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 
       <!-- Modal Body (Table) -->
       <div class="p-6 overflow-y-auto">
-        <table class="min-w-full divide-y divide-gray-200 border rounded">
+        <table aria-labelledby="modal-kpi-title" class="min-w-full divide-y divide-gray-200 border rounded">
           <thead class="bg-gray-100" id="modal-kpi-thead">
             <!-- Kolom tabel akan di-generate via JS -->
           </thead>
@@ -2725,7 +2747,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 
       <!-- Modal Footer -->
       <div class="px-6 py-4 border-t border-gray-200 text-right bg-gray-50 rounded-b-lg">
-        <button onclick="tutupModalKPI()" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition">
+        <button type="button" data-dialog-dismiss onclick="tutupModalKPI()" class="px-4 py-2 bg-gray-600 text-white rounded hover:bg-gray-700 transition">
           Tutup
         </button>
       </div>
@@ -2953,7 +2975,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     /** Index.html */
     const TOKEN_KEY = "gdm_jwt_token";
     let globalDataMaster = {};
-    let myChart; // Variabel global untuk menyimpan data grafik
+    let activeDialog = null;
+    let lastDialogTrigger = null;
+    let riwayatRequestId = 0;
+    const DIALOG_FOCUSABLE_SELECTOR =
+      'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
     window.onload = function () {
       const token = localStorage.getItem(TOKEN_KEY);
@@ -2962,7 +2988,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         google.script.run
           .withSuccessHandler(function (res) {
             if (res && res.success) {
-              document.getElementById("user-display-name").innerText =
+              document.getElementById("user-display-name").textContent =
                 res.user.nama;
               switchView("dashboard");
               fetchDataSiswa();
@@ -2985,35 +3011,112 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     // =======================
     // FUNGSI KONTROL MODAL NOTIFIKASI
     // =======================
+    function openDialog(id, focusSelector) {
+      const dialog = document.getElementById(id);
+      if (!dialog) throw new Error(`Dialog tidak ditemukan: ${id}`);
+
+      if (!activeDialog) lastDialogTrigger = document.activeElement;
+      if (activeDialog && activeDialog !== dialog) {
+        activeDialog.classList.add("hidden");
+        activeDialog.classList.remove("flex");
+        activeDialog.setAttribute("aria-hidden", "true");
+      }
+
+      activeDialog = dialog;
+      dialog.classList.remove("hidden");
+      dialog.classList.add("flex");
+      dialog.setAttribute("aria-hidden", "false");
+
+      const target = focusSelector
+        ? dialog.querySelector(focusSelector)
+        : dialog.querySelector(DIALOG_FOCUSABLE_SELECTOR);
+      if (target) target.focus();
+    }
+
+    function closeDialog(id) {
+      const dialog = document.getElementById(id);
+      if (!dialog) throw new Error(`Dialog tidak ditemukan: ${id}`);
+
+      dialog.classList.add("hidden");
+      dialog.classList.remove("flex");
+      dialog.setAttribute("aria-hidden", "true");
+
+      if (activeDialog === dialog) {
+        activeDialog = null;
+        const trigger = lastDialogTrigger;
+        lastDialogTrigger = null;
+        if (trigger && trigger.isConnected && trigger.getClientRects().length) {
+          trigger.focus();
+        }
+      }
+    }
+
+    document.addEventListener("keydown", (event) => {
+      if (!activeDialog) return;
+
+      if (event.key === "Escape") {
+        const dismissButton = activeDialog.querySelector(
+          "[data-dialog-dismiss]",
+        );
+        if (dismissButton) {
+          event.preventDefault();
+          dismissButton.click();
+        }
+        return;
+      }
+
+      if (event.key !== "Tab") return;
+      const focusable = Array.from(
+        activeDialog.querySelectorAll(DIALOG_FOCUSABLE_SELECTOR),
+      ).filter((element) => element.getClientRects().length > 0);
+      if (focusable.length === 0) {
+        event.preventDefault();
+        activeDialog.focus();
+        return;
+      }
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    });
+
     function showSukses(pesan) {
-      document.getElementById("modal-sukses-msg").innerText = pesan;
-      document.getElementById("modal-sukses").classList.remove("hidden");
-      document.getElementById("modal-sukses").classList.add("flex");
+      document.getElementById("modal-sukses-msg").textContent = pesan;
+      openDialog("modal-sukses");
     }
     function tutupModalSukses() {
-      document.getElementById("modal-sukses").classList.add("hidden");
-      document.getElementById("modal-sukses").classList.remove("flex");
+      closeDialog("modal-sukses");
     }
 
     function showError(pesan) {
-      document.getElementById("modal-error-msg").innerText = pesan;
-      document.getElementById("modal-error").classList.remove("hidden");
-      document.getElementById("modal-error").classList.add("flex");
+      document.getElementById("modal-error-msg").textContent = pesan;
+      openDialog("modal-error");
     }
     function reportRequestError(pesan, error) {
       console.error(pesan, error);
       showError(pesan);
     }
     function tutupModalError() {
-      document.getElementById("modal-error").classList.add("hidden");
-      document.getElementById("modal-error").classList.remove("flex");
+      closeDialog("modal-error");
     }
 
     function showLoading() {
-      document.getElementById("loading").classList.remove("hidden");
+      const loading = document.getElementById("loading");
+      loading.classList.remove("hidden");
+      loading.setAttribute("aria-hidden", "false");
+      loading.setAttribute("aria-busy", "true");
     }
     function hideLoading() {
-      document.getElementById("loading").classList.add("hidden");
+      const loading = document.getElementById("loading");
+      loading.classList.add("hidden");
+      loading.setAttribute("aria-hidden", "true");
+      loading.setAttribute("aria-busy", "false");
     }
 
     function switchView(targetView) {
@@ -3026,50 +3129,83 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         "view-admin",
       ];
 
-      // 2. Sembunyikan semuanya terlebih dahulu
-      allViews.forEach((viewId) => {
-        const el = document.getElementById(viewId);
-        if (el) {
-          el.classList.add("hidden"); // Sembunyikan
-          el.classList.remove("flex"); // Hapus flex agar benar-benar hilang
-        }
-      });
-
-      // 3. Tampilkan hanya halaman yang dituju
-      const elTarget = document.getElementById("view-" + targetView);
-      if (elTarget) {
-        elTarget.classList.remove("hidden");
-        elTarget.classList.add("flex"); // Kembalikan layout flex
+      const activeViewId = `view-${targetView}`;
+      if (!allViews.includes(activeViewId)) {
+        throw new RangeError(`Halaman tidak dikenal: ${targetView}`);
       }
+
+      allViews.forEach((viewId) => {
+        const view = document.getElementById(viewId);
+        const isActive = viewId === activeViewId;
+        view.classList.toggle("hidden", !isActive);
+        view.classList.toggle("flex", isActive);
+        view.setAttribute("aria-hidden", String(!isActive));
+      });
     }
 
     /** Admin_dashboard.html */
 
-    // Fungsi berpindah antar tab di menu Admin
-    function switchAdminTab(tabId) {
-      document.getElementById("tab-statistik").classList.add("hidden");
-      document.getElementById("tab-guru").classList.add("hidden");
-      document.getElementById("tab-siswa").classList.add("hidden");
-      document.getElementById(tabId).classList.remove("hidden");
-    }
-    function switchAdminTab(tabId) {
+    function switchAdminTab(tabId, moveFocus) {
+      const tabIds = ["statistik", "guru", "siswa"];
+      if (!tabIds.includes(tabId)) {
+        throw new RangeError(`Tab admin tidak dikenal: ${tabId}`);
+      }
+
       ["statistik", "guru", "siswa"].forEach((id) => {
-        document.getElementById(`tab-${id}`).classList.add("hidden");
-        document
-          .getElementById(`btn-tab-${id}`)
-          .classList.replace("text-blue-700", "text-gray-500");
-        document
-          .getElementById(`btn-tab-${id}`)
-          .classList.remove("border-b-2", "border-blue-700");
+        const selected = id === tabId;
+        const panel = document.getElementById(`tab-${id}`);
+        const button = document.getElementById(`btn-tab-${id}`);
+
+        panel.classList.toggle("hidden", !selected);
+        button.setAttribute("aria-selected", String(selected));
+        button.tabIndex = selected ? 0 : -1;
+        button.classList.toggle("text-blue-700", selected);
+        button.classList.toggle("text-gray-500", !selected);
+        button.classList.toggle("border-b-2", selected);
+        button.classList.toggle("border-blue-700", selected);
       });
-      document.getElementById(`tab-${tabId}`).classList.remove("hidden");
-      document
-        .getElementById(`btn-tab-${tabId}`)
-        .classList.replace("text-gray-500", "text-blue-700");
-      document
-        .getElementById(`btn-tab-${tabId}`)
-        .classList.add("border-b-2", "border-blue-700");
+
+      if (moveFocus) document.getElementById(`btn-tab-${tabId}`).focus();
     }
+
+    document.getElementById("admin-tablist").addEventListener("keydown", (event) => {
+      const tabIds = ["statistik", "guru", "siswa"];
+      const currentIndex = tabIds.findIndex(
+        (id) => document.getElementById(`btn-tab-${id}`) === event.target,
+      );
+      if (currentIndex < 0) return;
+
+      let nextIndex = currentIndex;
+      if (event.key === "ArrowRight") {
+        nextIndex = (currentIndex + 1) % tabIds.length;
+      } else if (event.key === "ArrowLeft") {
+        nextIndex = (currentIndex - 1 + tabIds.length) % tabIds.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabIds.length - 1;
+      } else {
+        return;
+      }
+
+      event.preventDefault();
+      switchAdminTab(tabIds[nextIndex], true);
+    });
+
+    const kpiCardGrid = document.getElementById("kpi-card-grid");
+    kpiCardGrid.addEventListener("click", (event) => {
+      const card = event.target.closest("[data-kpi-card]");
+      if (card && kpiCardGrid.contains(card)) {
+        bukaModalKPI(card.dataset.kpiCard);
+      }
+    });
+    kpiCardGrid.addEventListener("keydown", (event) => {
+      if (event.key !== "Enter" && event.key !== " ") return;
+      const card = event.target.closest('[role="button"][data-kpi-card]');
+      if (!card || !kpiCardGrid.contains(card)) return;
+      event.preventDefault();
+      bukaModalKPI(card.dataset.kpiCard);
+    });
     // Fungsi Memuat Data Statistik & Membuat Grafik
     function loadAdminDashboard() {
       switchView("admin");
@@ -3079,59 +3215,62 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       google.script.run
         .withSuccessHandler(function (res) {
           if (res && res.success) {
+            if (!Array.isArray(res.rekap)) {
+              reportRequestError("Format data rekapitulasi tidak valid.", res);
+              return;
+            }
+
             const tbody = document.getElementById("tbody-rekap-analisis");
 
-            // --- Hitung otomatis P1 & P2/P3 dari data rekap ---
-            let totalSiswa = res.rekap ? res.rekap.length : 0;
+            let totalSiswa = res.rekap.length;
             let totalPoin = 0;
             let countP1 = 0;
             let countP2P3 = 0;
 
-            if (res.rekap && res.rekap.length > 0) {
-              res.rekap.forEach((s) => {
-                // Menggunakan parseFloat agar nilai desimal (misal: 1.5) tidak terpotong
-                let poin = parseFloat(s.poin) || 0;
-                totalPoin += poin;
+            res.rekap.forEach((siswa) => {
+              const poin = Number.parseFloat(siswa.poin) || 0;
+              totalPoin += poin;
+              if (poin >= 1 && poin <= 2) countP1++;
+              else if (poin > 2) countP2P3++;
+            });
 
-                // STATUS P1 (Pembinaan Guru: Poin 1 sampai 2)
-                if (poin >= 1 && poin <= 2) {
-                  countP1++;
-                }
-                // STATUS P2 / P3 (Pembinaan Wali Kelas, BK & Pemanggilan Ortu: Poin di atas 2)
-                else if (poin > 2) {
-                  countP2P3++;
-                }
-              });
-            }
-
-            // 1. Update KPI Card
-            document.getElementById("kpi-siswa").innerText =
+            document.getElementById("kpi-siswa").textContent =
               res.kpi && res.kpi.totalSiswa ? res.kpi.totalSiswa : totalSiswa;
-            document.getElementById("kpi-poin").innerText =
+            document.getElementById("kpi-poin").textContent =
               res.kpi && res.kpi.totalPoin ? res.kpi.totalPoin : totalPoin;
-            document.getElementById("kpi-sp1").innerText = countP1;
-            document.getElementById("kpi-sp23").innerText = countP2P3;
+            document.getElementById("kpi-sp1").textContent = countP1;
+            document.getElementById("kpi-sp23").textContent = countP2P3;
 
-            // 2. Render Tabel Rekapitulasi
-            if (!res.rekap || res.rekap.length === 0) {
-              tbody.innerHTML =
-                '<tr><td colspan="5" class="text-center py-6 text-gray-400">Belum ada data analisis pelanggaran.</td></tr>';
-              return;
-            }
-
-            tbody.innerHTML = res.rekap
-              .map(
-                (s, index) => `
-                    <tr class="hover:bg-gray-50 transition">
-                        <td class="px-4 py-2.5 font-semibold text-gray-800 text-center">${index + 1}</td>
-                        <td class="px-4 py-2.5 font-semibold text-gray-800">${s.nama}</td>
-                        <td class="px-4 py-2.5 text-center text-gray-600">${s.kelas}</td>
-                        <td class="px-4 py-2.5 text-center font-bold text-red-600">${s.poin}</td>
-                        <td class="px-4 py-2.5 text-center font-medium">${s.status}</td>
-                    </tr>
-                `,
-              )
-              .join("");
+            renderTableBody(
+              tbody,
+              res.rekap,
+              [
+                {
+                  value: (_siswa, index) => index + 1,
+                  cellClass:
+                    "px-4 py-2.5 font-semibold text-gray-800 text-center",
+                },
+                {
+                  value: (siswa) => siswa.nama,
+                  cellClass: "px-4 py-2.5 font-semibold text-gray-800",
+                },
+                {
+                  value: (siswa) => siswa.kelas,
+                  cellClass: "px-4 py-2.5 text-center text-gray-600",
+                },
+                {
+                  value: (siswa) => siswa.poin,
+                  cellClass:
+                    "px-4 py-2.5 text-center font-bold text-red-600",
+                },
+                {
+                  value: (siswa) => siswa.status,
+                  cellClass: "px-4 py-2.5 text-center font-medium",
+                },
+              ],
+              "Belum ada data analisis pelanggaran.",
+              { rowClass: "hover:bg-gray-50 transition", emptyClass: "text-center py-6 text-gray-400" },
+            );
           } else {
             showError("Gagal memuat data rekapitulasi.");
           }
@@ -3142,44 +3281,83 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         .getRekapAnalisisAdmin(localStorage.getItem(ADMIN_TOKEN_KEY));
     }
     function loadMasterTables() {
-      document.getElementById("tbody-guru").innerHTML =
-        '<tr><td colspan="4" class="text-center py-4">Memuat data...</td></tr>';
-      document.getElementById("tbody-siswa").innerHTML =
-        '<tr><td colspan="4" class="text-center py-4">Memuat data...</td></tr>';
+      renderTableMessage(
+        document.getElementById("tbody-guru"),
+        4,
+        "Memuat data...",
+      );
+      renderTableMessage(
+        document.getElementById("tbody-siswa"),
+        4,
+        "Memuat data...",
+      );
 
       google.script.run
         .withSuccessHandler((res) => {
           if (res && res.success) {
-            // Render Tabel Guru
+            if (!Array.isArray(res.guru) || !Array.isArray(res.siswa)) {
+              reportRequestError("Format data guru atau siswa tidak valid.", res);
+              return;
+            }
+
             const tbodyGuru = document.getElementById("tbody-guru");
-            tbodyGuru.innerHTML = res.guru
-              .map((g) => {
-                const username = String(g.user == null ? "" : g.user);
-                const encodedUsername = encodeURIComponent(username);
-                const approved =
-                  String(g.status || "APPROVED").toUpperCase() === "APPROVED";
-                return `
-                  <tr>
-                    <td class="px-4 py-2 text-gray-800 font-medium">${escapeHtml(g.nama)}</td>
-                    <td class="px-4 py-2 text-gray-500">${escapeHtml(username)}</td>
-                    <td class="px-4 py-2 text-center">${approved ? "Aktif" : "Menunggu persetujuan"}</td>
-                    <td class="px-4 py-2 text-center space-x-2">
-                      ${approved ? "" : `<button type="button" data-approve-user="${encodedUsername}" class="text-green-600 hover:text-green-800 font-bold">Setujui</button>`}
-                      <button type="button" data-delete-user="${encodedUsername}" class="text-red-500 hover:text-red-700 font-bold">Hapus</button>
-                    </td>
-                  </tr>
-                `;
-              })
-              .join("");
-            tbodyGuru.onclick = function (event) {
+            renderTableBody(
+              tbodyGuru,
+              res.guru,
+              [
+                {
+                  value: (guru) => guru.nama,
+                  cellClass: "px-4 py-2 text-gray-800 font-medium",
+                },
+                {
+                  value: (guru) => guru.user,
+                  cellClass: "px-4 py-2 text-gray-500",
+                },
+                {
+                  value: (guru) =>
+                    String(guru.status || "APPROVED").toUpperCase() ===
+                    "APPROVED"
+                      ? "Aktif"
+                      : "Menunggu persetujuan",
+                  cellClass: "px-4 py-2 text-center",
+                },
+                {
+                  cellClass: "px-4 py-2 text-center space-x-2",
+                  render: (cell, guru) => {
+                    const username = String(guru.user == null ? "" : guru.user);
+                    if (
+                      String(guru.status || "APPROVED").toUpperCase() !==
+                      "APPROVED"
+                    ) {
+                      const approveButton = document.createElement("button");
+                      approveButton.type = "button";
+                      approveButton.dataset.approveUser = username;
+                      approveButton.className =
+                        "text-green-600 hover:text-green-800 font-bold";
+                      approveButton.textContent = "Setujui";
+                      cell.append(approveButton);
+                    }
+
+                    const deleteButton = document.createElement("button");
+                    deleteButton.type = "button";
+                    deleteButton.dataset.deleteUser = username;
+                    deleteButton.className =
+                      "text-red-500 hover:text-red-700 font-bold";
+                    deleteButton.textContent = "Hapus";
+                    cell.append(deleteButton);
+                  },
+                },
+              ],
+              "Belum ada akun guru.",
+            );
+            tbodyGuru.onclick = (event) => {
               const button = event.target.closest(
                 "button[data-approve-user], button[data-delete-user]",
               );
-              if (!button) return;
+              if (!button || !tbodyGuru.contains(button)) return;
 
-              const username = decodeURIComponent(
-                button.dataset.approveUser || button.dataset.deleteUser,
-              );
+              const username =
+                button.dataset.approveUser || button.dataset.deleteUser;
               if (button.hasAttribute("data-approve-user")) {
                 setujuiAkunGuru(username);
               } else {
@@ -3187,21 +3365,47 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
               }
             };
 
-            // Render Tabel Siswa
-            document.getElementById("tbody-siswa").innerHTML = res.siswa
-              .map(
-                (s) => `
-                        <tr>
-                            <td class="px-4 py-2 text-gray-500">${s.nis}</td>
-                            <td class="px-4 py-2 text-gray-800 font-medium">${s.nama}</td>
-                            <td class="px-4 py-2 text-gray-500">${s.kelas}</td>
-                            <td class="px-4 py-2 text-center">
-                                <button onclick="hapusMaster('siswa', '${s.nis}')" class="text-red-500 hover:text-red-700 font-bold">Hapus</button>
-                            </td>
-                        </tr>
-                    `,
-              )
-              .join("");
+            const tbodySiswa = document.getElementById("tbody-siswa");
+            renderTableBody(
+              tbodySiswa,
+              res.siswa,
+              [
+                {
+                  value: (siswa) => siswa.nis,
+                  cellClass: "px-4 py-2 text-gray-500",
+                },
+                {
+                  value: (siswa) => siswa.nama,
+                  cellClass: "px-4 py-2 text-gray-800 font-medium",
+                },
+                {
+                  value: (siswa) => siswa.kelas,
+                  cellClass: "px-4 py-2 text-gray-500",
+                },
+                {
+                  cellClass: "px-4 py-2 text-center",
+                  render: (cell, siswa) => {
+                    const button = document.createElement("button");
+                    button.type = "button";
+                    button.dataset.deleteStudent = String(
+                      siswa.nis == null ? "" : siswa.nis,
+                    );
+                    button.className =
+                      "text-red-500 hover:text-red-700 font-bold";
+                    button.textContent = "Hapus";
+                    cell.append(button);
+                  },
+                },
+              ],
+              "Belum ada data siswa.",
+            );
+            tbodySiswa.onclick = (event) => {
+              const button = event.target.closest(
+                "button[data-delete-student]",
+              );
+              if (!button || !tbodySiswa.contains(button)) return;
+              hapusMaster("siswa", button.dataset.deleteStudent);
+            };
           } else {
             reportRequestError("Gagal memuat data guru dan siswa.", res);
           }
@@ -3212,18 +3416,77 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         .getMasterDataAdmin(localStorage.getItem(ADMIN_TOKEN_KEY));
     }
 
-    function escapeHtml(value) {
-      const characters = {
-        "&": "&amp;",
-        "<": "&lt;",
-        ">": "&gt;",
-        '"': "&quot;",
-        "'": "&#39;",
-      };
-      return String(value == null ? "" : value).replace(
-        /[&<>"']/g,
-        (character) => characters[character],
-      );
+    function renderTableMessage(tbody, colspan, message, className) {
+      const row = document.createElement("tr");
+      const cell = document.createElement("td");
+      cell.colSpan = colspan;
+      cell.className = className || "text-center py-4 text-gray-500";
+      cell.textContent = message;
+      row.append(cell);
+      tbody.replaceChildren(row);
+    }
+
+    function renderTableBody(tbody, rows, columns, emptyMessage, options) {
+      if (
+        !Array.isArray(rows) ||
+        rows.some(
+          (record) =>
+            !record || typeof record !== "object" || Array.isArray(record),
+        )
+      ) {
+        renderTableMessage(
+          tbody,
+          columns.length,
+          "Data tabel tidak valid.",
+          "text-center py-4 text-red-600",
+        );
+        reportRequestError("Format data tabel tidak valid.", rows);
+        return false;
+      }
+
+      const settings = options || {};
+      if (settings.thead) {
+        const headerRow = document.createElement("tr");
+        columns.forEach((column) => {
+          const header = document.createElement("th");
+          header.scope = "col";
+          header.className = column.headerClass || "";
+          header.textContent = column.label;
+          headerRow.append(header);
+        });
+        settings.thead.replaceChildren(headerRow);
+      }
+
+      tbody.replaceChildren();
+      if (rows.length === 0) {
+        renderTableMessage(
+          tbody,
+          columns.length,
+          emptyMessage,
+          settings.emptyClass,
+        );
+        return true;
+      }
+
+      rows.forEach((record, index) => {
+        const row = document.createElement("tr");
+        row.className = settings.rowClass || "";
+        columns.forEach((column) => {
+          const cell = document.createElement("td");
+          cell.className = column.cellClass || "";
+          if (column.render) {
+            column.render(cell, record, index);
+          } else {
+            const value = column.value
+              ? column.value(record, index)
+              : record[column.key];
+            cell.textContent = value == null ? "" : String(value);
+          }
+          row.append(cell);
+        });
+        tbody.append(row);
+      });
+      return true;
     }
 
     function setujuiAkunGuru(username) {
@@ -3246,13 +3509,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     }
 
     function bukaModalAdmin(id) {
-      document.getElementById(id).classList.remove("hidden");
-      document.getElementById(id).classList.add("flex");
+      openDialog(id, "input");
     }
 
     function tutupModalAdmin(id) {
-      document.getElementById(id).classList.add("hidden");
-      document.getElementById(id).classList.remove("flex");
+      closeDialog(id);
     }
 
     function simpanDataBaru(tipe) {
@@ -3333,6 +3594,19 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         .withSuccessHandler(function (res) {
           hideLoading();
           if (res && res.success) {
+            if (
+              !res.data ||
+              typeof res.data !== "object" ||
+              Array.isArray(res.data) ||
+              Object.keys(res.data).some(
+                (kelas) =>
+                  !res.data[kelas] || !Array.isArray(res.data[kelas].siswa),
+              )
+            ) {
+              reportRequestError("Format data siswa tidak valid.", res);
+              return;
+            }
+
             globalDataMaster = res.data;
             Object.keys(globalDataMaster).forEach((kelas) => {
               globalDataMaster[kelas].siswa.sort();
@@ -3353,7 +3627,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     }
     function renderDropdownKelas() {
       const selectKelas = document.getElementById("input-kelas");
-      selectKelas.innerHTML = '<option value="">-- Pilih Kelas --</option>';
+      selectKelas.replaceChildren(new Option("-- Pilih Kelas --", ""));
 
       // Ambil daftar kelas, lalu urutkan secara alfanumerik (10 A, 10 B... 12 J)
       const sortedKelas = Object.keys(globalDataMaster).sort((a, b) => {
@@ -3364,31 +3638,33 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       });
 
       // Tampilkan ke dalam dropdown
-      sortedKelas.forEach((kelas) => {
-        selectKelas.innerHTML += `<option value="${kelas}">${kelas}</option>`;
-      });
+      sortedKelas.forEach((kelas) =>
+        selectKelas.add(new Option(kelas, kelas)),
+      );
     }
 
     function updateSiswaDropdown() {
       const kelasDipilih = document.getElementById("input-kelas").value;
       const selectSiswa = document.getElementById("input-siswa");
 
-      if (kelasDipilih && globalDataMaster[kelasDipilih]) {
+      if (
+        kelasDipilih &&
+        globalDataMaster[kelasDipilih] &&
+        Array.isArray(globalDataMaster[kelasDipilih].siswa)
+      ) {
         selectSiswa.disabled = false;
-        selectSiswa.innerHTML = '<option value="">-- Pilih Siswa --</option>';
+        selectSiswa.replaceChildren(new Option("-- Pilih Siswa --", ""));
         globalDataMaster[kelasDipilih].siswa.forEach((siswa) => {
-          selectSiswa.innerHTML += `<option value="${siswa}">${siswa}</option>`;
+          selectSiswa.add(new Option(String(siswa), String(siswa)));
         });
-        document.getElementById("display-kelas").innerText = kelasDipilih;
-        document.getElementById("display-walikelas").innerText =
-          globalDataMaster[kelasDipilih].waliKelas;
+        document.getElementById("display-kelas").textContent = kelasDipilih;
+        document.getElementById("display-walikelas").textContent =
+          String(globalDataMaster[kelasDipilih].waliKelas || "-");
       } else {
         selectSiswa.disabled = true;
-        selectSiswa.innerHTML =
-          '<option value="">-- Pilih Kelas Dahulu --</option>';
-        // Pastikan reset Kelas dan Wali Kelas dipanggil secara manual di sini
-        document.getElementById("display-kelas").innerText = "-";
-        document.getElementById("display-walikelas").innerText = "-";
+        selectSiswa.replaceChildren(new Option("-- Pilih Kelas Dahulu --", ""));
+        document.getElementById("display-kelas").textContent = "-";
+        document.getElementById("display-walikelas").textContent = "-";
         resetDashboardView();
       }
       fetchRiwayatSiswa();
@@ -3399,6 +3675,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       const namaSiswa = document.getElementById("input-siswa").value;
       const kelasDipilih = document.getElementById("input-kelas").value;
       const token = localStorage.getItem(TOKEN_KEY);
+      const requestId = ++riwayatRequestId;
 
       if (!kelasDipilih) {
         resetDashboardView();
@@ -3407,49 +3684,78 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 
       // Sesuaikan Header UI berdasarkan mode (Satu Siswa vs Satu Kelas)
       if (namaSiswa) {
-        document.getElementById("display-nama-siswa").innerText = namaSiswa;
-        document.getElementById("display-total-poin").innerText = "...";
-        document.getElementById("display-status").innerText = "...";
+        document.getElementById("display-nama-siswa").textContent = namaSiswa;
+        document.getElementById("display-total-poin").textContent = "...";
+        document.getElementById("display-status").textContent = "...";
       } else {
-        document.getElementById("display-nama-siswa").innerText =
+        document.getElementById("display-nama-siswa").textContent =
           `Semua Siswa (${kelasDipilih})`;
-        document.getElementById("display-total-poin").innerText = "-";
-        document.getElementById("display-status").innerText = "-";
+        document.getElementById("display-total-poin").textContent = "-";
+        document.getElementById("display-status").textContent = "-";
       }
 
-      document.getElementById("table-body-riwayat").innerHTML =
-        '<tr><td colspan="5" class="text-center py-4 text-gray-500 animate-pulse">Mengambil data dari Sheet...</td></tr>';
+      const tbody = document.getElementById("table-body-riwayat");
+      tbody.setAttribute("aria-busy", "true");
+      renderTableMessage(
+        tbody,
+        5,
+        "Mengambil data dari Sheet...",
+        "text-center py-4 text-gray-500 animate-pulse",
+      );
 
       google.script.run
         .withSuccessHandler(function (res) {
+          if (requestId !== riwayatRequestId) return;
+          tbody.setAttribute("aria-busy", "false");
+
           if (res && res.success) {
+            if (!res.data || !Array.isArray(res.data.riwayat)) {
+              reportRequestError("Format data riwayat tidak valid.", res);
+              return;
+            }
+
             if (namaSiswa) {
-              document.getElementById("display-total-poin").innerText =
+              document.getElementById("display-total-poin").textContent =
                 res.data.totalPoin;
-              document.getElementById("display-status").innerText =
+              document.getElementById("display-status").textContent =
                 res.data.status;
             }
 
-            let htmlTable = "";
-            if (res.data.riwayat.length === 0) {
-              htmlTable =
-                '<tr><td colspan="5" class="text-center py-4 text-gray-400">Belum ada catatan pelanggaran.</td></tr>';
-            } else {
-              res.data.riwayat.forEach((item) => {
-                htmlTable += `
-                        <tr class="border-b hover:bg-gray-50">
-                            <td class="px-4 py-2 whitespace-nowrap">${item.tanggal}</td>
-                            <td class="px-4 py-2 font-semibold text-gray-800">${item.nama}</td>
-                            <td class="px-4 py-2 text-gray-700">${item.pelanggaran}</td>
-                            <td class="px-4 py-2 text-center font-bold text-red-500">+${item.poin}</td>
-                            <td class="px-4 py-2 text-gray-500 text-xs">${item.pencatat}</td>
-                        </tr>
-                    `;
-              });
-            }
-            document.getElementById("table-body-riwayat").innerHTML =
-              htmlTable;
+            renderTableBody(
+              tbody,
+              res.data.riwayat,
+              [
+                {
+                  value: (item) => item.tanggal,
+                  cellClass: "px-4 py-2 whitespace-nowrap",
+                },
+                {
+                  value: (item) => item.nama,
+                  cellClass: "px-4 py-2 font-semibold text-gray-800",
+                },
+                {
+                  value: (item) => item.pelanggaran,
+                  cellClass: "px-4 py-2 text-gray-700",
+                },
+                {
+                  value: (item) => `+${item.poin}`,
+                  cellClass: "px-4 py-2 text-center font-bold text-red-500",
+                },
+                {
+                  value: (item) => item.pencatat,
+                  cellClass: "px-4 py-2 text-gray-500 text-xs",
+                },
+              ],
+              "Belum ada catatan pelanggaran.",
+              { rowClass: "border-b hover:bg-gray-50" },
+            );
           } else {
+            renderTableMessage(
+              tbody,
+              5,
+              (res && res.message) || "Gagal memuat riwayat siswa.",
+              "text-center py-4 text-red-600",
+            );
             reportRequestError(
               (res && res.message) || "Gagal memuat riwayat siswa.",
               res,
@@ -3457,19 +3763,32 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           }
         })
         .withFailureHandler(function (error) {
-          document.getElementById("table-body-riwayat").innerHTML =
-            '<tr><td colspan="5" class="text-center py-4 text-red-600">Gagal memuat riwayat.</td></tr>';
+          if (requestId !== riwayatRequestId) return;
+          tbody.setAttribute("aria-busy", "false");
+          renderTableMessage(
+            tbody,
+            5,
+            "Gagal memuat riwayat.",
+            "text-center py-4 text-red-600",
+          );
           reportRequestError("Gagal memuat riwayat siswa.", error);
         })
         .getRiwayatPoin(token, kelasDipilih, namaSiswa);
     }
     function resetDashboardView() {
-      document.getElementById("display-nama-siswa").innerText =
+      riwayatRequestId++;
+      document.getElementById("display-nama-siswa").textContent =
         "Pilih Siswa...";
-      document.getElementById("display-total-poin").innerText = "-";
-      document.getElementById("display-status").innerText = "-";
-      document.getElementById("table-body-riwayat").innerHTML =
-        '<tr><td colspan="5" class="text-center py-6 text-gray-400 italic">Pilih kelas untuk melihat riwayat...</td></tr>';
+      document.getElementById("display-total-poin").textContent = "-";
+      document.getElementById("display-status").textContent = "-";
+      const tbody = document.getElementById("table-body-riwayat");
+      tbody.setAttribute("aria-busy", "false");
+      renderTableMessage(
+        tbody,
+        5,
+        "Pilih kelas untuk melihat riwayat...",
+        "text-center py-6 text-gray-400 italic",
+      );
     }
 
     // 1. Fungsi saat tombol "Simpan Catatan" di form ditekan (Memunculkan Modal)
@@ -3483,18 +3802,15 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         return;
       }
 
-      document.getElementById("modal-siswa-nama").innerText = nama;
-      document.getElementById("modal-siswa-kelas").innerText = kelas;
-      document.getElementById("modal-siswa-poin").innerText = "+" + poin;
-
-      document.getElementById("modal-konfirmasi").classList.remove("hidden");
-      document.getElementById("modal-konfirmasi").classList.add("flex");
+      document.getElementById("modal-siswa-nama").textContent = nama;
+      document.getElementById("modal-siswa-kelas").textContent = kelas;
+      document.getElementById("modal-siswa-poin").textContent = "+" + poin;
+      openDialog("modal-konfirmasi", "[data-dialog-dismiss]");
     }
 
     // 2. Fungsi untuk menyembunyikan/menutup Modal
     function tutupModal() {
-      document.getElementById("modal-konfirmasi").classList.add("hidden");
-      document.getElementById("modal-konfirmasi").classList.remove("flex");
+      closeDialog("modal-konfirmasi");
     }
 
     // 3. Fungsi utama penyimpan data ke Google Sheet (Dieksekusi dari tombol di dalam Modal)
@@ -3511,9 +3827,9 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       const elemenTotalPoin = document.getElementById("display-total-poin");
       const elemenStatus = document.getElementById("display-status");
 
-      let poinSekarang = parseInt(elemenTotalPoin.innerText) || 0;
+      let poinSekarang = Number.parseInt(elemenTotalPoin.textContent, 10) || 0;
       let poinBaru = poinSekarang + poin;
-      elemenTotalPoin.innerText = poinBaru;
+      elemenTotalPoin.textContent = poinBaru;
 
       updateStatusDisplay(elemenStatus, poinBaru);
 
@@ -3529,26 +3845,33 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           minute: "2-digit",
         })
         .replace(/\./g, ":");
-      const namaGuru = document.getElementById("user-display-name").innerText;
-
-      const barisBaru = `
-        <tr id="${barisId}" class="border-b bg-green-100 animate-pulse transition-all duration-700">
-            <td class="px-4 py-2 whitespace-nowrap">${waktuSekarang}</td>
-            <td class="px-4 py-2 font-semibold text-gray-800">${nama}</td>
-            <td class="px-4 py-2 text-gray-700">${pelanggaran}</td>
-            <td class="px-4 py-2 text-center font-bold text-red-500">+${poin}</td>
-            <td class="px-4 py-2 text-gray-500 text-xs">${namaGuru}</td>
-        </tr>
-    `;
+      const namaGuru = document.getElementById("user-display-name").textContent;
+      const barisBaru = document.createElement("tr");
+      barisBaru.id = barisId;
+      barisBaru.className =
+        "border-b bg-green-100 animate-pulse transition-all duration-700";
+      [
+        { value: waktuSekarang, className: "px-4 py-2 whitespace-nowrap" },
+        {
+          value: nama,
+          className: "px-4 py-2 font-semibold text-gray-800",
+        },
+        { value: pelanggaran, className: "px-4 py-2 text-gray-700" },
+        {
+          value: `+${poin}`,
+          className: "px-4 py-2 text-center font-bold text-red-500",
+        },
+        { value: namaGuru, className: "px-4 py-2 text-gray-500 text-xs" },
+      ].forEach(({ value, className }) => {
+        const cell = document.createElement("td");
+        cell.className = className;
+        cell.textContent = value;
+        barisBaru.append(cell);
+      });
 
       const tbody = document.getElementById("table-body-riwayat");
-      if (tbody.innerHTML.includes("Belum ada catatan")) {
-        tbody.innerHTML = "";
-      }
-      tbody.insertAdjacentHTML("afterbegin", barisBaru);
-
-      // Langsung beri notifikasi sukses ke user
-      showSukses("Catatan berhasil disimpan!");
+      if (tbody.querySelector('td[colspan="5"]')) tbody.replaceChildren();
+      tbody.prepend(barisBaru);
 
       // Hilangkan efek animasi hijau setelah 2.5 detik
       setTimeout(() => {
@@ -3566,25 +3889,28 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
             if (elBaris) elBaris.remove();
 
             // Batalkan (Rollback) poin
-            poinSekarang = parseInt(elemenTotalPoin.innerText) || 0;
+            poinSekarang =
+              Number.parseInt(elemenTotalPoin.textContent, 10) || 0;
             let poinBatal = Math.max(0, poinSekarang - poin);
-            elemenTotalPoin.innerText = poinBatal;
+            elemenTotalPoin.textContent = poinBatal;
             updateStatusDisplay(elemenStatus, poinBatal);
 
-            // Tampilkan pesan error duplikat dari server
             showError(
               (response && response.message) || "Gagal menyimpan catatan.",
             );
+            return;
           }
+          showSukses(response.message || "Catatan berhasil disimpan.");
         })
         .withFailureHandler(function (error) {
           // Rollback jika koneksi terputus
           const elBaris = document.getElementById(barisId);
           if (elBaris) elBaris.remove();
 
-          poinSekarang = parseInt(elemenTotalPoin.innerText) || 0;
+          poinSekarang =
+            Number.parseInt(elemenTotalPoin.textContent, 10) || 0;
           let poinBatal = Math.max(0, poinSekarang - poin);
-          elemenTotalPoin.innerText = poinBatal;
+          elemenTotalPoin.textContent = poinBatal;
           updateStatusDisplay(elemenStatus, poinBatal);
 
           reportRequestError(
@@ -3598,13 +3924,13 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     // Helper untuk memperbarui label status
     function updateStatusDisplay(elemenStatus, totalPoin) {
       if (totalPoin < 1) {
-        elemenStatus.innerText = "✅ Aman";
+        elemenStatus.textContent = "✅ Aman";
       } else if (totalPoin <= 2) {
-        elemenStatus.innerText = "⚠️ Pembinaan oleh guru";
+        elemenStatus.textContent = "⚠️ Pembinaan oleh guru";
       } else if (totalPoin <= 3) {
-        elemenStatus.innerText = "🟠 Pembinaan wali kelas / guru BK";
+        elemenStatus.textContent = "🟠 Pembinaan wali kelas / guru BK";
       } else {
-        elemenStatus.innerText = "🔴 Pemanggilan orang tua";
+        elemenStatus.textContent = "🔴 Pemanggilan orang tua";
       }
     }
 
@@ -3622,14 +3948,14 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
       const btn = document.querySelector(
         '#form-register button[type="submit"]',
       );
-      btn.innerText = "Mendaftar...";
+      btn.textContent = "Mendaftar...";
       btn.disabled = true;
       btn.classList.add("opacity-70", "cursor-not-allowed");
 
       google.script.run
         .withSuccessHandler((res) => {
           // Kembalikan tombol ke semula
-          btn.innerText = "Daftar Akun";
+          btn.textContent = "Daftar Akun";
           btn.disabled = false;
           btn.classList.remove("opacity-70", "cursor-not-allowed");
 
@@ -3642,7 +3968,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           }
         })
         .withFailureHandler((error) => {
-          btn.innerText = "Daftar Akun";
+          btn.textContent = "Daftar Akun";
           btn.disabled = false;
           btn.classList.remove("opacity-70", "cursor-not-allowed");
           reportRequestError("Pendaftaran gagal. Silakan coba lagi.", error);
@@ -3656,20 +3982,20 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
 
       // Ubah tombol jadi mode loading lokal
       const btn = document.querySelector('#form-login button[type="submit"]');
-      btn.innerText = "Mengecek Sandi...";
+      btn.textContent = "Mengecek Sandi...";
       btn.disabled = true;
       btn.classList.add("opacity-70", "cursor-not-allowed");
 
       google.script.run
         .withSuccessHandler((res) => {
           // Kembalikan tombol ke semula
-          btn.innerText = "Login Masuk";
+          btn.textContent = "Login Masuk";
           btn.disabled = false;
           btn.classList.remove("opacity-70", "cursor-not-allowed");
 
           if (res && res.success) {
             localStorage.setItem(TOKEN_KEY, res.token);
-            document.getElementById("user-display-name").innerText = res.nama;
+            document.getElementById("user-display-name").textContent = res.nama;
             document.getElementById("form-login").reset();
 
             // Pindah ke Dashboard seketika!
@@ -3682,7 +4008,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           }
         })
         .withFailureHandler((error) => {
-          btn.innerText = "Login Masuk";
+          btn.textContent = "Login Masuk";
           btn.disabled = false;
           btn.classList.remove("opacity-70", "cursor-not-allowed");
           reportRequestError("Login gagal. Silakan coba lagi.", error);
@@ -3704,11 +4030,11 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
         '#form-admin-login button[type="submit"]',
       );
 
-      btn.innerText = "Mengotentikasi...";
+      btn.textContent = "Mengotentikasi...";
       btn.disabled = true;
       google.script.run
         .withSuccessHandler((res) => {
-          btn.innerText = "Akses Dashboard";
+          btn.textContent = "Akses Dashboard";
           btn.disabled = false;
           if (res && res.success) {
             localStorage.setItem(ADMIN_TOKEN_KEY, res.token);
@@ -3722,7 +4048,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           }
         })
         .withFailureHandler((error) => {
-          btn.innerText = "Akses Dashboard";
+          btn.textContent = "Akses Dashboard";
           btn.disabled = false;
           reportRequestError("Login admin gagal. Silakan coba lagi.", error);
         })
@@ -3743,26 +4069,31 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     let dataRincianKpiGlobal = null;
 
     function loadKpiDashboard() {
-      document.getElementById("loading").classList.remove("hidden");
+      showLoading();
 
       const tokenAdmin = localStorage.getItem(ADMIN_TOKEN_KEY);
 
       google.script.run
         .withSuccessHandler(function (response) {
-          document.getElementById("loading").classList.add("hidden");
+          hideLoading();
 
           if (response && response.success) {
+            if (!response.data || typeof response.data !== "object") {
+              reportRequestError("Format data KPI tidak valid.", response);
+              return;
+            }
+
             // Simpan data di variabel global untuk modal
             dataRincianKpiGlobal = response.data;
 
             // Render Angka ke Card
-            document.getElementById("kpi-siswa-hari-ini").innerText =
+            document.getElementById("kpi-siswa-hari-ini").textContent =
               response.data.siswaHariIni;
-            document.getElementById("kpi-kelas-hari-ini").innerText =
+            document.getElementById("kpi-kelas-hari-ini").textContent =
               response.data.kelasHariIni;
-            document.getElementById("kpi-kelas-rentan-siswa").innerText =
+            document.getElementById("kpi-kelas-rentan-siswa").textContent =
               response.data.kelasRentanSiswa;
-            document.getElementById("kpi-kelas-rentan-poin").innerText =
+            document.getElementById("kpi-kelas-rentan-poin").textContent =
               response.data.kelasRentanPoin;
           } else {
             reportRequestError(
@@ -3772,7 +4103,7 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
           }
         })
         .withFailureHandler(function (error) {
-          document.getElementById("loading").classList.add("hidden");
+          hideLoading();
           reportRequestError("Gagal memuat data KPI.", error);
         })
         .getKpiHarianMingguanAdmin(tokenAdmin);
@@ -3781,111 +4112,165 @@ Constrain images and videos to the parent width and preserve their intrinsic asp
     // Fungsi untuk Membuka dan Merender Isi Modal
     function bukaModalKPI(jenisCard) {
       if (!dataRincianKpiGlobal) {
-        alert("Data belum siap, silakan tunggu sesaat.");
+        showError("Data belum siap, silakan tunggu sesaat.");
         return;
       }
 
-      const modal = document.getElementById("modal-kpi");
       const title = document.getElementById("modal-kpi-title");
       const thead = document.getElementById("modal-kpi-thead");
       const tbody = document.getElementById("modal-kpi-tbody");
-
-      thead.innerHTML = "";
-      tbody.innerHTML = "";
-
-      let barisData = "";
-
-      if (jenisCard === "siswaHariIni") {
-        title.innerText = "Daftar Siswa Terlambat Hari Ini";
-        // Kolom Kelas diletakkan lebih awal
-        thead.innerHTML = `<tr>
-      <th class="px-4 py-2 text-center text-xs font-semibold text-gray-600 uppercase">No</th>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase">Kelas</th>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase">Nama Siswa</th>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase">Waktu Log</th>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase">Poin</th>
-    </tr>`;
-
-        if (dataRincianKpiGlobal.rincianSiswaHariIni.length === 0) {
-          barisData = `<tr><td colspan="5" class="text-center py-4">Belum ada pelanggaran hari ini.</td></tr>`;
-        } else {
-          dataRincianKpiGlobal.rincianSiswaHariIni.forEach((item, index) => {
-            barisData += `<tr class="hover:bg-gray-50">
-           <td class="px-4 py-2 text-sm font-semibold text-gray-800 text-center">${index + 1}</td>
-          <td class="px-4 py-2 text-sm font-semibold text-gray-800">${item.kelas}</td>
-          <td class="px-4 py-2 text-sm text-gray-700 font-medium">${item.nama}</td>
-          <td class="px-4 py-2 text-sm text-gray-500">${item.waktu}</td>
-          <td class="px-4 py-2 text-sm text-red-600 font-bold">+${item.poin}</td>
-        </tr>`;
-          });
-        }
-      } else if (jenisCard === "kelasHariIni") {
-        title.innerText = "Daftar Kelas Terlambat Hari Ini";
-        thead.innerHTML = `<tr>
-      <th class="px-4 py-2 text-center text-xs font-semibold text-gray-600">No</th>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600">Kelas</th>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600">Jumlah Pelanggaran (Siswa)</th>
-    </tr>`;
-
-        if (dataRincianKpiGlobal.rincianKelasHariIni.length === 0) {
-          barisData = `<tr><td colspan="3" class="text-center py-4">Belum ada pelanggaran hari ini.</td></tr>`;
-        } else {
-          dataRincianKpiGlobal.rincianKelasHariIni.forEach((item, index) => {
-            barisData += `
-              <tr class="hover:bg-gray-50">
-          <td class="px-4 py-2 text-sm font-semibold text-gray-800 text-center">${index + 1}</td>
-          <td class="px-4 py-2 text-sm font-semibold text-gray-800">${item.kelas}</td>
-          <td class="px-4 py-2 text-sm text-gray-700">${item.jumlahPelanggaran} Pelanggaran</td>
-        </tr>`;
-          });
-        }
-      } else if (jenisCard === "kelasRentanSiswa") {
-        title.innerText = `Siswa Bermasalah di Kelas ${dataRincianKpiGlobal.namaKelasRentanSiswa} (Pekan Ini)`;
-        thead.innerHTML = `<tr>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase">Kelas</th>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase">Nama Siswa</th>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase">Total Poin Pekan Ini</th>
-    </tr>`;
-
-        if (dataRincianKpiGlobal.rincianKelasRentanSiswa.length === 0) {
-          barisData = `<tr><td colspan="3" class="text-center py-4">Tidak ada data pekan ini.</td></tr>`;
-        } else {
-          dataRincianKpiGlobal.rincianKelasRentanSiswa.forEach((item) => {
-            barisData += `<tr class="hover:bg-gray-50">
-          <td class="px-4 py-2 text-sm font-semibold text-gray-800">${item.kelas}</td>
-          <td class="px-4 py-2 text-sm text-gray-700 font-medium">${item.nama}</td>
-          <td class="px-4 py-2 text-sm text-red-600 font-bold">${item.poinAkumulasi}</td>
-        </tr>`;
-          });
-        }
-      } else if (jenisCard === "kelasRentanPoin") {
-        title.innerText = `Rincian Poin Kelas ${dataRincianKpiGlobal.namaKelasRentanPoin} (Pekan Ini)`;
-        thead.innerHTML = `<tr>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase">Kelas</th>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase">Nama Siswa</th>
-      <th class="px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase">Total Poin Pekan Ini</th>
-    </tr>`;
-
-        if (dataRincianKpiGlobal.rincianKelasRentanPoin.length === 0) {
-          barisData = `<tr><td colspan="3" class="text-center py-4">Tidak ada data pekan ini.</td></tr>`;
-        } else {
-          dataRincianKpiGlobal.rincianKelasRentanPoin.forEach((item) => {
-            barisData += `<tr class="hover:bg-gray-50">
-          <td class="px-4 py-2 text-sm font-semibold text-gray-800">${item.kelas}</td>
-          <td class="px-4 py-2 text-sm text-gray-700 font-medium">${item.nama}</td>
-          <td class="px-4 py-2 text-sm text-purple-600 font-bold">${item.poinAkumulasi}</td>
-        </tr>`;
-          });
-        }
+      const standardHeaderClass =
+        "px-4 py-2 text-left text-xs font-semibold text-gray-600 uppercase";
+      const standardCellClass = "px-4 py-2 text-sm text-gray-700";
+      const views = {
+        siswaHariIni: {
+          title: () => "Daftar Siswa Terlambat Hari Ini",
+          rows: (data) => data.rincianSiswaHariIni,
+          emptyMessage: "Belum ada pelanggaran hari ini.",
+          columns: [
+            {
+              label: "No",
+              headerClass: `${standardHeaderClass} text-center`,
+              cellClass:
+                "px-4 py-2 text-sm font-semibold text-gray-800 text-center",
+              value: (_item, index) => index + 1,
+            },
+            {
+              label: "Kelas",
+              headerClass: standardHeaderClass,
+              cellClass: "px-4 py-2 text-sm font-semibold text-gray-800",
+              value: (item) => item.kelas,
+            },
+            {
+              label: "Nama Siswa",
+              headerClass: standardHeaderClass,
+              cellClass: `${standardCellClass} font-medium`,
+              value: (item) => item.nama,
+            },
+            {
+              label: "Waktu Log",
+              headerClass: standardHeaderClass,
+              cellClass: "px-4 py-2 text-sm text-gray-500",
+              value: (item) => item.waktu,
+            },
+            {
+              label: "Poin",
+              headerClass: standardHeaderClass,
+              cellClass: "px-4 py-2 text-sm text-red-600 font-bold",
+              value: (item) => `+${item.poin}`,
+            },
+          ],
+        },
+        kelasHariIni: {
+          title: () => "Daftar Kelas Terlambat Hari Ini",
+          rows: (data) => data.rincianKelasHariIni,
+          emptyMessage: "Belum ada pelanggaran hari ini.",
+          columns: [
+            {
+              label: "No",
+              headerClass: `${standardHeaderClass} text-center`,
+              cellClass:
+                "px-4 py-2 text-sm font-semibold text-gray-800 text-center",
+              value: (_item, index) => index + 1,
+            },
+            {
+              label: "Kelas",
+              headerClass: standardHeaderClass,
+              cellClass: "px-4 py-2 text-sm font-semibold text-gray-800",
+              value: (item) => item.kelas,
+            },
+            {
+              label: "Jumlah Pelanggaran (Siswa)",
+              headerClass: standardHeaderClass,
+              cellClass: standardCellClass,
+              value: (item) => `${item.jumlahPelanggaran} Pelanggaran`,
+            },
+          ],
+        },
+        kelasRentanSiswa: {
+          title: (data) =>
+            `Siswa Bermasalah di Kelas ${data.namaKelasRentanSiswa || "-"} (Pekan Ini)`,
+          rows: (data) => data.rincianKelasRentanSiswa,
+          emptyMessage: "Tidak ada data pekan ini.",
+          columns: [
+            {
+              label: "Kelas",
+              headerClass: standardHeaderClass,
+              cellClass: "px-4 py-2 text-sm font-semibold text-gray-800",
+              value: (item) => item.kelas,
+            },
+            {
+              label: "Nama Siswa",
+              headerClass: standardHeaderClass,
+              cellClass: `${standardCellClass} font-medium`,
+              value: (item) => item.nama,
+            },
+            {
+              label: "Total Poin Pekan Ini",
+              headerClass: standardHeaderClass,
+              cellClass: "px-4 py-2 text-sm text-red-600 font-bold",
+              value: (item) => item.poinAkumulasi,
+            },
+          ],
+        },
+        kelasRentanPoin: {
+          title: (data) =>
+            `Rincian Poin Kelas ${data.namaKelasRentanPoin || "-"} (Pekan Ini)`,
+          rows: (data) => data.rincianKelasRentanPoin,
+          emptyMessage: "Tidak ada data pekan ini.",
+          columns: [
+            {
+              label: "Kelas",
+              headerClass: standardHeaderClass,
+              cellClass: "px-4 py-2 text-sm font-semibold text-gray-800",
+              value: (item) => item.kelas,
+            },
+            {
+              label: "Nama Siswa",
+              headerClass: standardHeaderClass,
+              cellClass: `${standardCellClass} font-medium`,
+              value: (item) => item.nama,
+            },
+            {
+              label: "Total Poin Pekan Ini",
+              headerClass: standardHeaderClass,
+              cellClass: "px-4 py-2 text-sm text-purple-600 font-bold",
+              value: (item) => item.poinAkumulasi,
+            },
+          ],
+        },
+      };
+      const config = views[jenisCard];
+      if (!config) {
+        showError("Jenis rincian KPI tidak dikenal.");
+        return;
       }
 
-      tbody.innerHTML = barisData;
-      modal.classList.remove("hidden");
+      const rows = config.rows(dataRincianKpiGlobal);
+      if (!Array.isArray(rows)) {
+        reportRequestError("Format rincian KPI tidak valid.", rows);
+        return;
+      }
+
+      title.textContent = config.title(dataRincianKpiGlobal);
+      const rendered = renderTableBody(
+        tbody,
+        rows,
+        config.columns,
+        config.emptyMessage,
+        {
+          thead,
+          rowClass: "hover:bg-gray-50",
+          emptyClass: "text-center py-4",
+        },
+      );
+      if (!rendered) return;
+      openDialog("modal-kpi", "[data-dialog-dismiss]");
     }
 
     // Fungsi untuk Menutup Modal
     function tutupModalKPI() {
-      document.getElementById("modal-kpi").classList.add("hidden");
+      closeDialog("modal-kpi");
     }
 
   </script>
